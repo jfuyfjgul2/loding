@@ -29,7 +29,7 @@ export const WORDMARKS = [
   {
     id: 'mono14',
     label: 'مونولاین ۱۴',
-    sub: 'ضخامت پایه · فاصلهٔ ۵ · همان قفل برند',
+    sub: 'ضخامت پایه · فاصلهٔ ۵',
     build: (uid) => mono(uid, { stroke: 14, tracking: 5, id: 'a' }),
   },
   {
@@ -53,7 +53,8 @@ export const WORDMARKS = [
   {
     id: 'estedad',
     label: 'استداد ۸۰۰',
-    sub: 'لاتین، حروف کوچک',
+    sub: 'انتخاب‌شده برای قفل برند · حروف کوچک',
+    pick: true,
     build: (uid) => text(uid, { family: 'Estedad, sans-serif', weight: 800, size: 98, tracking: -1, letters: 'dars', id: 'e' }),
   },
   {

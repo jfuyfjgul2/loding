@@ -91,13 +91,26 @@ export function latin(uid, {
   };
 }
 
-/** The wordmark block used beside the mark. */
-export function wordBlock(uid, {
-  x = 214, baseline = 132, size = 0.95, tracking = 5,
-  cls = '', letters = 'dars', id = 'wt', stroke = 14,
+/** Estedad 800 wordmark used in the lockup: real letterforms, one gradient across the word. */
+export function wordText(uid, {
+  x = 214, baseline = 134, size = 104, tracking = -2, letters = 'dars',
+  cls = '', id = 'wt',
 } = {}) {
-  const w = latin(uid, { x, baseline, size, tracking, cls, letters, id, stroke });
-  return { html: w.html, width: w.width, end: x + w.width };
+  const w = 250;
+  const h = 130;
+  return `<defs>
+      <linearGradient id="${uid}-${id}t" x1="0" y1="1" x2="1" y2="0">
+        ${stops(false)}
+      </linearGradient>
+      <mask id="${uid}-${id}w" maskUnits="userSpaceOnUse" x="${x - 10}" y="${baseline - h}" width="${w + 20}" height="${h + 20}">
+        <rect class="wipe" x="${x - 10}" y="${baseline - h}" width="${w + 20}" height="${h + 20}" fill="#fff"/>
+      </mask>
+    </defs>
+    <g class="wordtext ${cls}" mask="url(#${uid}-${id}w)">
+      <text class="wt-text" x="${x}" y="${baseline}" text-anchor="start" direction="ltr"
+        font-family="Estedad, Vazirmatn, sans-serif" font-size="${size}" font-weight="800"
+        letter-spacing="${tracking}" fill="url(#${uid}-${id}t)">${letters}</text>
+    </g>`;
 }
 
 /* ---------------------------------------------------------------- loaders */
@@ -111,25 +124,3 @@ export function progressBar(uid, { x = 190, y = 186, w = 80, h = 2, cls = '' } =
   </g>`;
 }
 
-/* ---------------------------------------------------------------- motion css */
-
-/** Staggered draw-on for the custom letters. Base style = fully drawn (reduced motion). */
-export function letterReveal(uid, {
-  dur, letters = 'dars', from = 34, step = 4, span = 22, hold = 92,
-  ease = 'cubic-bezier(.62,0,.24,1)', rise = 0, riseDur = 0,
-} = {}) {
-  const css = [`& .gl-in path{stroke-dasharray:100;stroke-dashoffset:0}`];
-  [...letters].forEach((ch, i) => {
-    const a = from + i * step;
-    const b = Math.min(a + span, hold - 2);
-    const d = riseDur || dur;
-    const name = rise ? `${uid}-lup${i}` : `${uid}-lop${i}`;
-    css.push(`
-      & .g-${ch} .gl-in{animation:${name} ${d}s ${ease} infinite;animation-fill-mode:backwards;transform-box:fill-box;transform-origin:50% 100%}
-      & .g-${ch} .gl-in path{animation:${uid}-ldr${i} ${dur}s ${ease} infinite;animation-fill-mode:backwards}
-      @keyframes ${uid}-lop${i}{0%,${a}%{opacity:0}${a + 0.8}%,${hold}%{opacity:1}100%{opacity:0}}
-      @keyframes ${uid}-lup${i}{0%,${a}%{opacity:0;transform:translateY(${rise}px)}${a + 6}%,${hold}%{opacity:1;transform:none}100%{opacity:0;transform:translateY(${rise}px)}}
-      @keyframes ${uid}-ldr${i}{0%,${a}%{stroke-dashoffset:100}${b}%,${hold}%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}`);
-  });
-  return css.join('');
-}

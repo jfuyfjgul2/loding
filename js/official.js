@@ -9,7 +9,7 @@
    Mark space is 200 × 200; the artwork occupies y 32.8…167.2. */
 
 import { defs as coreDefs, scoped } from './core.js';
-import { wordBlock, progressBar, letterReveal } from './type.js';
+import { wordText, progressBar } from './type.js';
 
 export const ART_SRC = './assets/brand/xdars-mark.png';
 export const MASK_SRC = './assets/brand/xdars-mask.png';
@@ -97,13 +97,17 @@ export function composeArt(uid, { mode = 'lockup', layers = '', w = '', css = ''
 
 export function wordLayer(uid, mode) {
   if (mode === 'mark') return '';
-  return wordBlock(uid).html + progressBar(uid, { x: 196, y: 188, w: 68 });
+  return wordText(uid) + progressBar(uid, { x: 196, y: 188, w: 68 });
 }
 
-/** Shared reveal for the wordmark and the loader. */
+/** Shared reveal for the wordmark and the loader: the word wipes in from the left. */
 export function wordCss(uid, dur, { from = 58, hold = 94 } = {}) {
+  const wipe = Math.min(from + 14, hold - 2);
   return [
-    letterReveal(uid, { dur, from, step: 3.4, span: 14, hold }),
+    `& .wordtext{opacity:1;animation:${uid}-wto ${dur}s linear infinite;animation-fill-mode:backwards}
+     & .wipe{transform-box:fill-box;transform-origin:left center;transform:scaleX(1);animation:${uid}-wtw ${dur}s cubic-bezier(.62,0,.24,1) infinite;animation-fill-mode:backwards}
+     @keyframes ${uid}-wto{0%,${from}%{opacity:0}${from + 2}%,${hold}%{opacity:1}100%{opacity:0}}
+     @keyframes ${uid}-wtw{0%,${from}%{transform:scaleX(0)}${wipe}%,100%{transform:scaleX(1)}}`,
     `& .prog-fill{transform-box:fill-box;transform-origin:right;transform:scaleX(1);animation:${uid}-prog ${dur}s linear infinite;animation-fill-mode:backwards}`,
     `& .prog-dot{opacity:1;animation:${uid}-dot ${dur}s linear infinite;animation-fill-mode:backwards}`,
     `@keyframes ${uid}-prog{0%{transform:scaleX(0)}${hold}%{transform:scaleX(1)}100%{transform:scaleX(1)}}`,
