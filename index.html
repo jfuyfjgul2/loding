@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Xdars — هویت متحرک برند</title>
+<meta name="description" content="گالری کانسپت‌های متحرک هویت برند اکس‌درس؛ ترکیب خلاقانه حرف X و واژه درس." />
+<link rel="preload" href="./assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./css/app.css" />
+</head>
+<body data-bg="dark">
+<div class="aura" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark" id="brandMark" aria-hidden="true"></div>
+      <div class="brandtxt">
+        <strong>Xdars</strong>
+        <span>اکس‌درس</span>
+      </div>
+    </div>
+    <div class="topmeta">
+      <span class="pill" id="rmChip" hidden>کاهش حرکت فعال است</span>
+      <span class="pill ghost">۱۲ کانسپت متحرک</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>هویت متحرک Xdars</h1>
+    <p>دوازده کانسپت متحرک برای نماد اکس‌درس؛ جایی که حرف <b>X</b> و واژهٔ <b>«درس»</b> به یک فرم واحد تبدیل می‌شوند. همهٔ طرح‌ها همین حالا زنده و در حال اجرا هستند — تماشا کن، کنار هم بگذار و طرح موردعلاقه‌ات را علامت بزن.</p>
+    <div class="hero-tags">
+      <span>SVG + CSS</span><span>بدون کتابخانهٔ سنگین</span><span>فارسی و RTL</span><span>کاهش حرکت</span><span>از نماد تا لودینگ</span>
+    </div>
+  </section>
+
+  <div class="controls" id="controls">
+    <div class="seg" id="bgSeg" role="group" aria-label="پس‌زمینهٔ پیش‌نمایش">
+      <button type="button" data-bg="dark" aria-pressed="true">پس‌زمینهٔ تیره</button>
+      <button type="button" data-bg="light" aria-pressed="false">پس‌زمینهٔ روشن</button>
+    </div>
+    <div class="seg" id="filterSeg" role="group" aria-label="فیلتر گالری">
+      <button type="button" data-filter="all" aria-pressed="true">همهٔ طرح‌ها</button>
+      <button type="button" data-filter="fav" aria-pressed="false">علاقه‌مندی‌ها <b id="favCount">۰</b></button>
+    </div>
+    <button type="button" class="btn ghost" id="motionBtn" aria-pressed="true">حرکت: روشن</button>
+    <div class="grow"></div>
+    <button type="button" class="btn" id="compareBtn" disabled>مقایسه <b id="cmpCount">۰</b></button>
+  </div>
+
+  <section class="grid" id="grid" aria-label="گالری کانسپت‌های متحرک"></section>
+
+  <section class="scale" id="scale">
+    <div class="sec-head">
+      <h2>سنجش مقیاس</h2>
+      <p>همان طرح، در اندازه‌هایی که واقعاً استفاده می‌شود. با بازکردن هر طرح در نمایش بزرگ، این بخش هم به‌روز می‌شود. این تنها یک سنجش مقیاس است، نه انتخاب نهایی.</p>
+    </div>
+    <div class="scale-row" id="scaleRow"></div>
+  </section>
+
+  <footer class="foot">
+    <p>این گالری فقط برای بررسی کانسپت‌هاست؛ هیچ‌کدام از طرح‌ها به‌عنوان هویت یا لودینگ نهایی انتخاب و نهایی نشده است.</p>
+  </footer>
+</div>
+
+<div class="cmpbar" id="cmpbar" hidden>
+  <div class="cmpbar-in">
+    <span class="cmpbar-lbl">در حال مقایسه</span>
+    <div class="cmpchips" id="cmpChips"></div>
+    <div class="grow"></div>
+    <button type="button" class="btn" id="cmpOpen">مقایسه کنار هم</button>
+    <button type="button" class="btn ghost" id="cmpClear">پاک‌کردن</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div class="modal-title">
+        <span class="num" id="mNum"></span>
+        <h3 id="mName"></h3>
+        <span class="en" id="mEn"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="iconbtn" id="mFull" title="تمام‌صفحه" aria-label="نمایش تمام‌صفحه">⛶</button>
+        <button type="button" class="iconbtn" id="mFav" aria-pressed="false" title="علاقه‌مندی">★</button>
+        <button type="button" class="iconbtn" data-close title="بستن">✕</button>
+      </div>
+    </div>
+    <div class="stage size-l" id="mStage"></div>
+    <div class="modal-bar">
+      <div class="seg" id="mSizeSeg" role="group" aria-label="اندازهٔ نمایش">
+        <button type="button" data-size="l" aria-pressed="true">بزرگ</button>
+        <button type="button" data-size="m" aria-pressed="false">متوسط</button>
+        <button type="button" data-size="s" aria-pressed="false">کوچک</button>
+        <button type="button" data-size="mark" aria-pressed="false">فقط نماد</button>
+      </div>
+      <div class="nav">
+        <button type="button" class="iconbtn" id="mPrev" title="طرح قبلی">›</button>
+        <button type="button" class="iconbtn" id="mNext" title="طرح بعدی">‹</button>
+      </div>
+    </div>
+    <p class="modal-desc" id="mDesc"></p>
+  </div>
+</div>
+
+<div class="modal" id="cmpModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-panel wide">
+    <div class="modal-head">
+      <h3 id="cmpTitle">مقایسهٔ کنار هم</h3>
+      <button type="button" class="iconbtn" data-close title="بستن">✕</button>
+    </div>
+    <div class="cmp-grid" id="cmpGrid"></div>
+  </div>
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
