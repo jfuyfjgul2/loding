@@ -334,6 +334,25 @@ body[data-bg="light"] .modal-scrim{background:rgba(30,14,64,.4)}
 .mono .stage svg .fold-back,.mono .stage svg .disc-frost,.mono .stage svg .disc-rim,
 .mono .stage svg .wire-core,.mono .stage svg .halo,.mono .stage svg .fx{display:none!important}
 
+/* the official icon is a raster: the mono proof swaps it for the exact
+   silhouette mask painted in a single ink */
+.ink{display:none}
+.mono .stage svg .art,
+.mono .stage svg .sheen,
+.mono .stage svg .pen,
+.mono .stage svg .glint,
+.mono .stage svg .seam,
+.mono .stage svg .snap,
+.mono .stage svg .sig,
+.mono .stage svg .comet,
+.mono .stage svg .orbit,
+.mono .stage svg .ring,
+.mono .stage svg .prog,
+.mono .stage svg .prog-ring{display:none!important}
+.mono .stage svg .ink{display:block!important;fill:var(--mono)!important}
+.spec .tile{width:min(72%,180px);height:auto;border-radius:23%;display:block;
+  box-shadow:0 18px 40px -26px rgba(40,10,90,.65)}
+
 /* ---------- reduced motion ---------- */
 .rm .stage,.rm .stage *{animation:none!important;transition:none!important}
 .rm .card:hover{transform:none}

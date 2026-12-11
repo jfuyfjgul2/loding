@@ -33,7 +33,7 @@ const RAMP = [
   ['0.26', '#8B5CF6'],
   ['0.54', '#C026D3'],
   ['0.8', '#EC4899'],
-  ['1', '#FB7185'],
+  ['1', '#F472B6'],
 ];
 
 const stops = (flip) =>
@@ -98,7 +98,9 @@ export function persian(uid, {
 } = {}) {
   const anchor = align === 'right' ? 'start' : align === 'left' ? 'end' : 'middle';
   const html = `<g class="fa-wrap ${cls}" ${rotate ? `transform="rotate(${rotate} ${x} ${y})"` : ''}>
-    <linearGradient id="${uid}-${id}" x1="0" y1="0" x2="1" y2="1">${stops(true)}</linearGradient>
+    <linearGradient id="${uid}-${id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A21CAF"/><stop offset=".55" stop-color="#C026D3"/><stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
     <text class="fa" x="${x}" y="${y}" font-family="Estedad, Vazirmatn, sans-serif"
       font-size="${size}" font-weight="${weight}" text-anchor="${anchor}"
       letter-spacing="${tracking}" fill="${fill || `url(#${uid}-${id})`}"
