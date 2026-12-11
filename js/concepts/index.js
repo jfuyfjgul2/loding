@@ -1,14 +1,3 @@
 import c01 from './c01-construct.js';
-import c02 from './c02-traverse.js';
-import c03 from './c03-stratum.js';
-import c04 from './c04-unfold.js';
-import c05 from './c05-depth.js';
-import c06 from './c06-pulse.js';
-import c07 from './c07-assemble.js';
-import c08 from './c08-blinds.js';
-import c09 from './c09-flow.js';
-import c10 from './c10-optic.js';
-import c11 from './c11-signature.js';
-import c12 from './c12-hybrid.js';
 
-export const CONCEPTS = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12];
+export const CONCEPTS = [c01];

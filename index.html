@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
 <title>Xdars — هویت متحرک برند</title>
-<meta name="description" content="گالری دوازده کانسپت متحرک بر پایهٔ آیکون رسمی Xdars؛ همان تصویر پیوست، با واژه‌نشان لاتین و واژهٔ فارسی «درس»." />
+<meta name="description" content="کانسپت «ساخت» روی آیکون رسمی Xdars، همراه با شش اجرای تایپوگرافی از واژه‌نشان dars." />
 <link rel="preload" href="./assets/fonts/Estedad-VF.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="./assets/brand/xdars-mark.png" as="image" />
 <link rel="preload" href="./assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -21,70 +21,64 @@
     </div>
     <div class="topmeta">
       <span class="pill" id="rmChip" hidden>کاهش حرکت فعال است</span>
-      <span class="pill ghost">۱۲ کانسپت · آیکون رسمی</span>
+      <span class="pill ghost">کانسپت ۰۱ · ساخت</span>
     </div>
   </header>
 
   <section class="hero">
     <h1>هویت متحرک <bdi>Xdars</bdi></h1>
-    <p>همهٔ دوازده کانسپت روی <b>همان آیکون رسمی Xdars</b> ساخته شده‌اند — همان فایل پیوست، بدون بازطراحی. تفاوت طرح‌ها فقط در کورئوگرافی حرکت است: از ترسیم تدریجی و ماسک تا عمق، نور و مونتاژ؛ در کنار واژه‌نشان <bdi>Xdars</bdi> و واژهٔ فارسی <b>«درس»</b>.</p>
+    <p>روی یک طرح متمرکز شده‌ایم: <b>ساخت</b>. نشان رسمی در سه پاس ترسیم می‌شود و بعد واژه‌نشان <bdi>dars</bdi> از همان نور بیرون می‌آید. تصویر X همان فایل تازهٔ پیوست است، دست‌نخورده و بدون بازطراحی.</p>
     <div class="hero-tags">
-      <span>آیکون رسمی، دست‌نخورده</span><span>۱۲ کانسپت حرکتی</span><span>متن فارسی استداد</span><span>SVG + CSS</span><span>بدون فونت آنلاین</span><span>کاهش حرکت</span>
+      <span>آیکون رسمی، دست‌نخورده</span><span>یک کانسپت حرکتی</span><span>شش اجرای واژه‌نشان</span><span>SVG + CSS</span><span>بدون فونت آنلاین</span><span>کاهش حرکت</span>
     </div>
   </section>
-
-  <div class="pickbar" id="pickBar" hidden>
-    <span class="dot" aria-hidden="true"></span>
-    <p id="pickTxt"></p>
-    <button type="button" class="btn ghost small" id="pickClear">برداشتن انتخاب</button>
-  </div>
 
   <div class="controls" id="controls">
     <div class="seg" id="bgSeg" role="group" aria-label="پس‌زمینهٔ پیش‌نمایش">
       <button type="button" data-bg="light" aria-pressed="true">پس‌زمینهٔ روشن</button>
       <button type="button" data-bg="dark" aria-pressed="false">پس‌زمینهٔ تیره</button>
     </div>
-    <div class="seg" id="filterSeg" role="group" aria-label="فیلتر گالری">
-      <button type="button" data-filter="all" aria-pressed="true">همهٔ طرح‌ها</button>
-      <button type="button" data-filter="fav" aria-pressed="false">علاقه‌مندی‌ها <b id="favCount">۰</b></button>
-    </div>
     <button type="button" class="btn ghost" id="motionBtn" aria-pressed="true">حرکت: روشن</button>
     <button type="button" class="btn ghost" id="monoBtn" aria-pressed="false">تک‌رنگ</button>
-    <div class="grow"></div>
-    <button type="button" class="btn" id="compareBtn" disabled>مقایسه <b id="cmpCount">۰</b></button>
   </div>
 
-  <section class="grid" id="grid" aria-label="گالری کانسپت‌های متحرک"></section>
+  <section class="showcase">
+    <article class="card">
+      <div class="card-top">
+        <span class="num" id="shNum">۰۱</span>
+        <div class="ttl"><h3 id="shName">ساخت</h3><span class="en" id="shEn">Construct</span></div>
+        <div class="grow"></div>
+        <button type="button" class="btn ghost small" id="shOpen">نمایش بزرگ</button>
+      </div>
+      <div class="stage card-stage size-l" id="mainStage"></div>
+      <div class="card-foot">
+        <div class="foot-txt">
+          <p id="shDesc"></p>
+          <ul class="tags" id="shTags"></ul>
+        </div>
+      </div>
+    </article>
+  </section>
 
   <section class="scale" id="scale">
     <div class="sec-head">
       <h2>سنجش مقیاس</h2>
-      <p>همان طرح، در اندازه‌هایی که واقعاً استفاده می‌شود. با بازکردن هر طرح در نمایش بزرگ، این بخش هم به‌روز می‌شود. این تنها یک سنجش مقیاس است، نه انتخاب نهایی.</p>
+      <p>همان طرح، در اندازه‌هایی که واقعاً استفاده می‌شود.</p>
     </div>
     <div class="scale-row" id="scaleRow"></div>
   </section>
 
-  <section class="specimen" id="specimen">
+  <section class="typo" id="typo">
     <div class="sec-head">
-      <h2>لایه‌نوشتاری برند</h2>
-      <p>نشان رسمی، قفل برند، واژه‌نشان و «درس» در یک صفحه. این بخش نسبت‌ها، فاصله‌ها و خوانایی فارسی را بدون حرکت نشان می‌دهد — و فایل اصلی پیوست را هم کنار همان قفل قرار می‌دهد.</p>
+      <h2>واژه‌نشان dars · شش اجرا</h2>
+      <p>یک واژه، شش صدا. اجرای نخست همان مونولاین اختصاصی است که در قفل برند نشسته؛ بقیه کنار هم آمده‌اند تا انتخاب نهایی ساده‌تر شود.</p>
     </div>
-    <div class="spec-grid" id="specimenRow"></div>
+    <div class="type-grid" id="typeGrid"></div>
   </section>
 
   <footer class="foot">
-    <p>این گالری فقط برای بررسی کانسپت‌هاست؛ هیچ‌کدام از طرح‌ها به‌عنوان هویت یا لودینگ نهایی انتخاب و فعال نشده است.</p>
+    <p>این صفحه فقط کانسپت «ساخت» را نشان می‌دهد؛ هنوز هیچ لودینگی در اپ فعال نشده است.</p>
   </footer>
-</div>
-
-<div class="cmpbar" id="cmpbar" hidden>
-  <div class="cmpbar-in">
-    <span class="cmpbar-lbl">در حال مقایسه</span>
-    <div class="cmpchips" id="cmpChips"></div>
-    <div class="grow"></div>
-    <button type="button" class="btn" id="cmpOpen">مقایسه کنار هم</button>
-    <button type="button" class="btn ghost" id="cmpClear">پاک‌کردن</button>
-  </div>
 </div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
@@ -98,7 +92,6 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="iconbtn" id="mFull" title="تمام‌صفحه" aria-label="نمایش تمام‌صفحه">⛶</button>
-        <button type="button" class="iconbtn" id="mFav" aria-pressed="false" title="علاقه‌مندی">★</button>
         <button type="button" class="iconbtn" data-close title="بستن">✕</button>
       </div>
     </div>
@@ -110,30 +103,11 @@
         <button type="button" data-size="s" aria-pressed="false">کوچک</button>
         <button type="button" data-size="mark" aria-pressed="false">فقط نماد</button>
       </div>
-      <div class="nav">
-        <button type="button" class="iconbtn" id="mPrev" title="طرح قبلی">›</button>
-        <button type="button" class="iconbtn" id="mNext" title="طرح بعدی">‹</button>
-      </div>
     </div>
     <div class="modal-body">
       <p class="modal-desc" id="mDesc"></p>
       <ul class="tags" id="mTags"></ul>
     </div>
-    <div class="modal-pick">
-      <button type="button" class="btn" id="mPick" aria-pressed="false">انتخاب این طرح</button>
-      <span>انتخاب فقط ثبت می‌شود؛ هیچ لودینگی در اپ فعال نمی‌شود.</span>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="cmpModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
-  <div class="modal-scrim" data-close></div>
-  <div class="modal-panel wide">
-    <div class="modal-head">
-      <h3 id="cmpTitle">مقایسهٔ کنار هم</h3>
-      <button type="button" class="iconbtn" data-close title="بستن">✕</button>
-    </div>
-    <div class="cmp-grid" id="cmpGrid"></div>
   </div>
 </div>
 

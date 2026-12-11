@@ -9,7 +9,7 @@ export default {
   name: 'ساخت',
   en: 'Construct',
   tags: ['ترسیم تدریجی', 'ماسک'],
-  desc: 'نشان رسمی در سه پاس ساخته می‌شود: بازوی بنفش، بازوی سرخ و در پایان جرقه. هر پاس با یک قلم نورانی همراه است؛ وقتی آخرین پاس بسته می‌شود، واژه‌نشان و «درس» از همان نور بیرون می‌آیند.',
+  desc: 'نشان رسمی در سه پاس ساخته می‌شود: بازوی بنفش، حلقهٔ سرخ و در پایان جرقهٔ مدار. هر پاس با یک قلم نورانی همراه است؛ وقتی آخرین پاس بسته می‌شود، واژه‌نشان dars از همان نور بیرون می‌آید.',
   build(uid, mode) {
     const layers = `${halo(uid)}
       <mask id="${uid}-rv" maskUnits="userSpaceOnUse" x="-80" y="0" width="360" height="200">
@@ -26,7 +26,7 @@ export default {
       <path class="pen p1" d="${B}" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
       <circle class="glint" cx="${SPARK.x}" cy="${SPARK.y}" r="26" fill="url(#${uid}-glint)"/>`;
 
-    const w = wordLayer(uid, mode, { faSize: 32 });
+    const w = wordLayer(uid, mode);
 
     const css = `
       & .halo{opacity:.85;animation:${uid}-halo 7.2s ease-out infinite;animation-fill-mode:backwards}

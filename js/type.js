@@ -5,10 +5,7 @@
    through one mask, so the violet→pink ramp runs continuously across the whole
    word instead of restarting inside every glyph. Each letter is a group
    (`.gl` > `.gl-in`) whose paths carry pathLength="100", so concepts can draw
-   them, dash them or move them without touching glyph geometry.
-
-   «درس» is set in Estedad (SIL OFL, self-hosted). The three letters of درس do
-   not join, so they can be split into separate nodes without breaking shaping. */
+   them, dash them or move them without touching glyph geometry. */
 
 const GLYPH = {
   d: {
@@ -36,18 +33,24 @@ const RAMP = [
   ['1', '#F472B6'],
 ];
 
-const stops = (flip) =>
+export const stops = (flip) =>
   (flip ? [...RAMP].reverse() : RAMP).map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
 
-/** Custom Latin wordmark, painted through a mask. Returns { html, width }. */
+/** Rendered width of a monoline wordmark, in stage units. */
+export function latinWidth(letters = 'dars', tracking = 5, size = 0.95) {
+  const chars = [...letters].filter((ch) => GLYPH[ch]);
+  const gw = chars.reduce((sum, ch) => sum + GLYPH[ch].w, 0) + tracking * (chars.length - 1);
+  return gw * size;
+}
+
+/** Custom Latin wordmark, painted through a mask. Returns { html, width, height }. */
 export function latin(uid, {
   x = 214, baseline = 132, size = 0.95, tracking = 5, letters = 'dars',
-  stroke = 14, fill = null, cls = '', id = 'wt', light = false,
+  stroke = 14, fill = null, cls = '', id = 'wt', skew = 0,
 } = {}) {
   const chars = [...letters];
   let cx = 0;
   const groups = [];
-  const wires = [];
   chars.forEach((ch, i) => {
     const g = GLYPH[ch];
     if (!g) return;
@@ -59,121 +62,42 @@ export function latin(uid, {
       ...(g.bowl ? [`<path d="${g.bowl}" pathLength="100"/>`] : []),
     ].join('');
     groups.push(`<g class="gl g-${ch}" style="--i:${i}" transform="translate(${at} 0)"><g class="gl-in">${inner}</g></g>`);
-    wires.push(
-      `<g class="wl g-${ch}" style="--i:${i}" transform="translate(${at} 0)">${[
-        ...g.paths,
-        ...(g.bowl ? [g.bowl] : []),
-      ].map((d) => `<path d="${d}" pathLength="100"/>`).join('')}</g>`
-    );
   });
   const gw = cx - tracking;
   const W = gw * size;
   const top = baseline - 100 * size;
   const H = 107 * size;
   const place = `transform="translate(${x} ${top}) scale(${size})"`;
+  /* Skew around the baseline so the slant pivots where the letters stand. */
+  const open = skew ? `<g transform="translate(0 100) skewX(${skew}) translate(0 -100)">` : '';
+  const close = skew ? '</g>' : '';
 
   return {
     width: W,
+    height: H,
     html: `<defs>
       <linearGradient id="${uid}-${id}g" gradientUnits="userSpaceOnUse" x1="${x}" y1="${baseline}" x2="${x + W}" y2="${top}">
         ${stops(false)}
       </linearGradient>
-      <mask id="${uid}-${id}m" maskUnits="userSpaceOnUse" x="${x - 30}" y="${top - 30}" width="${W + 60}" height="${H + 60}">
+      <mask id="${uid}-${id}m" maskUnits="userSpaceOnUse" x="${x - 40}" y="${top - 40}" width="${W + 80}" height="${H + 80}">
         <g class="latin ${cls}" ${place}
           fill="none" stroke="#fff" stroke-width="${stroke}" stroke-linecap="butt" stroke-linejoin="miter">
-          ${groups.join('')}
+          ${open}${groups.join('')}${close}
         </g>
       </mask>
     </defs>
     <rect class="wordfill" x="${x - 6}" y="${top - 6}" width="${W + 12}" height="${H + 12}"
-      fill="${fill || `url(#${uid}-${id}g)`}" mask="url(#${uid}-${id}m)"/>
-    ${light ? `<g class="wlight" ${place} fill="none" stroke="#FFFFFF" stroke-width="${stroke * 0.36}" stroke-linecap="round">${wires.join('')}</g>` : ''}`,
+      fill="${fill || `url(#${uid}-${id}g)`}" mask="url(#${uid}-${id}m)"/>`,
   };
 }
 
-/** «درس» set in Estedad. `align` is expressed in reading terms (RTL aware). */
-export function persian(uid, {
-  x = 300, y = 170, size = 34, weight = 800, align = 'right', fill = null,
-  cls = '', split = false, tracking = 0, rotate = 0, id = 'pf',
-} = {}) {
-  const anchor = align === 'right' ? 'start' : align === 'left' ? 'end' : 'middle';
-  const html = `<g class="fa-wrap ${cls}" ${rotate ? `transform="rotate(${rotate} ${x} ${y})"` : ''}>
-    <linearGradient id="${uid}-${id}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A21CAF"/><stop offset=".55" stop-color="#C026D3"/><stop offset="1" stop-color="#EC4899"/>
-    </linearGradient>
-    <text class="fa" x="${x}" y="${y}" font-family="Estedad, Vazirmatn, sans-serif"
-      font-size="${size}" font-weight="${weight}" text-anchor="${anchor}"
-      letter-spacing="${tracking}" fill="${fill || `url(#${uid}-${id})`}"
-      ${split ? 'data-split="1"' : ''} xml:lang="fa">درس</text>
-  </g>`;
-  return { html, size };
-}
-
-/** Hairline that can be drawn on. */
-export function rule(uid, { x1, x2, y, cls = '', vertical = false, op = 0.3 } = {}) {
-  const d = vertical ? `M${x1} ${y}V${x2}` : `M${x1} ${y}H${x2}`;
-  return `<path class="rule ${cls}" d="${d}" stroke="currentColor" stroke-width="1" opacity="${op}" fill="none" pathLength="100"/>`;
-}
-
-/* ---------------------------------------------------------------- lockups */
-
-/**
- * The wordmark block beside the mark.
- * variant: row | above | beside | counter | spine | tag | wide
- */
+/** The wordmark block used beside the mark. */
 export function wordBlock(uid, {
-  variant = 'row', x = 214, baseline = 132, size = 0.95, tracking = 5,
-  faSize = 34, split = false, cls = '', letters = 'dars', faCls = '', wipe = false, id = 'wt', light = false,
+  x = 214, baseline = 132, size = 0.95, tracking = 5,
+  cls = '', letters = 'dars', id = 'wt', stroke = 14,
 } = {}) {
-  const w = latin(uid, { x, baseline, size, tracking, cls, letters, id, light });
-  const end = x + w.width;
-  let fa = '';
-  let deco = '';
-  let box = null;
-
-  switch (variant) {
-    case 'spine':
-      fa = persian(uid, { x: 436, y: 100, size: faSize, align: 'center', split, cls: faCls, rotate: -90 }).html;
-      break;
-
-    case 'tag': {
-      const tw = faSize * 2.9;
-      const tx = x + 6;
-      const ty = baseline + 26;
-      deco = `<rect class="tagbox" x="${tx}" y="${ty}" width="${tw}" height="${faSize * 1.6}" rx="${faSize * 0.8}"
-        fill="none" stroke="currentColor" stroke-width="1" opacity=".32"/>`;
-      fa = persian(uid, {
-        x: tx + tw / 2, y: ty + faSize * 1.14, size: faSize * 0.8, align: 'center', split, cls: faCls,
-      }).html;
-      break;
-    }
-
-    case 'wide':
-      fa = persian(uid, { x: end, y: baseline + 52, size: faSize, align: 'right', split, cls: faCls }).html;
-      deco = rule(uid, { x1: x, x2: end, y: baseline + 10, cls: 'r-wide' });
-      box = { x: end - faSize * 3.4, y: baseline + 52 - faSize * 1.3, w: faSize * 3.7, h: faSize * 2.1 };
-      break;
-
-    case 'none':
-      break;
-
-    default: // row
-      fa = persian(uid, { x: end, y: baseline + 48, size: faSize, align: 'right', split, cls: faCls }).html;
-      deco = rule(uid, { x1: x, x2: end, y: baseline + 10, cls: 'r-row' });
-      box = { x: end - faSize * 3.4, y: baseline + 48 - faSize * 1.3, w: faSize * 3.7, h: faSize * 2.1 };
-  }
-
-  if (wipe && box) fa = faMask(uid, box) + `<g class="fa-clip" mask="url(#${uid}-fam)">${fa}</g>`;
-
-  return { html: w.html + deco + fa, width: w.width, end };
-}
-
-/** Mask with a wipe rect for the Persian word (reveal from the right). */
-export function faMask(uid, { x, y, w, h, cls = 'fa-wipe' }) {
-  return `<mask id="${uid}-fam" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}">
-    <rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"
-      style="transform-origin:${x + w}px ${y}px"/>
-  </mask>`;
+  const w = latin(uid, { x, baseline, size, tracking, cls, letters, id, stroke });
+  return { html: w.html, width: w.width, end: x + w.width };
 }
 
 /* ---------------------------------------------------------------- loaders */
@@ -184,24 +108,6 @@ export function progressBar(uid, { x = 190, y = 186, w = 80, h = 2, cls = '' } =
     <rect class="prog-track" x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="currentColor" opacity=".16"/>
     <rect class="prog-fill" x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="url(#${uid}-ah)"/>
     <circle class="prog-dot" cx="${x + w}" cy="${y + h / 2}" r="2.6" fill="url(#${uid}-ah)"/>
-  </g>`;
-}
-
-/** Ring loader around the mark. Base state = full ring. */
-export function progressRing(uid, { cx = 100, cy = 100, r = 92, cls = '' } = {}) {
-  return `<g class="prog-ring ${cls}" transform="rotate(-90 ${cx} ${cy})">
-    <circle class="ring-track" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".14"/>
-    <circle class="ring-fill" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#${uid}-ah)" stroke-width="2.4"
-      stroke-linecap="round" pathLength="100"/>
-  </g>`;
-}
-
-/** Four-cell loader. Base state = all filled. */
-export function progressCells(uid, { x = 196, y = 184, gap = 10, s = 6, cls = '' } = {}) {
-  return `<g class="prog-cells ${cls}">
-    ${Array.from({ length: 4 }, (_, i) =>
-      `<rect class="cell" style="--i:${i}" x="${x + i * (s + gap)}" y="${y}" width="${s}" height="${s}" rx="1.4" fill="url(#${uid}-ah)"/>`
-    ).join('')}
   </g>`;
 }
 
@@ -226,65 +132,4 @@ export function letterReveal(uid, {
       @keyframes ${uid}-ldr${i}{0%,${a}%{stroke-dashoffset:100}${b}%,${hold}%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}`);
   });
   return css.join('');
-}
-
-/** Staggered reveal for the three split Persian letters (RTL order). */
-export function faReveal(uid, { dur, from = 62, step = 5, span = 12, hold = 92, rise = 6 } = {}) {
-  const css = [];
-  [0, 1, 2].forEach((i) => {
-    const a = from + i * step;
-    const b = Math.min(a + span, hold - 2);
-    css.push(`
-      & .fg{animation:${uid}-fop${i} ${dur}s cubic-bezier(.4,0,.2,1) infinite;animation-fill-mode:backwards;
-        transform-box:fill-box;transform-origin:50% 100%}
-      @keyframes ${uid}-fop${i}{0%,${a}%{opacity:0;transform:translateY(${rise}px)}${b}%,${hold}%{opacity:1;transform:none}100%{opacity:0;transform:translateY(${rise}px)}}`);
-  });
-  return css.join('');
-}
-
-/* ---------------------------------------------------------------- runtime */
-
-/** Split «درس» into per-letter nodes, keeping measured positions and the gradient ramp. */
-export function splitPersian(svg) {
-  svg.querySelectorAll('text.fa[data-split]').forEach((t) => {
-    try {
-      const n = t.getNumberOfChars();
-      if (n !== 3) return;
-      const frag = document.createDocumentFragment();
-      const attrs = ['y', 'font-size', 'font-weight', 'font-family', 'fill', 'text-anchor'];
-      const text = t.textContent;
-      const boxes = [];
-      for (let i = 0; i < n; i++) {
-        const s = t.getStartPositionOfChar(i);
-        const e = t.getEndPositionOfChar(i);
-        const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        el.setAttribute('x', ((s.x + e.x) / 2).toFixed(2));
-        attrs.forEach((a) => el.setAttribute(a, t.getAttribute(a)));
-        el.setAttribute('class', 'fg');
-        el.setAttribute('style', `--i:${i}`);
-        el.setAttribute('xml:lang', 'fa');
-        el.textContent = text[i];
-        frag.appendChild(el);
-        const b = el.getBBox?.();
-        if (b) boxes.push(b);
-      }
-      t.replaceWith(frag);
-      if (boxes.length === 3) {
-        const minX = Math.min(...boxes.map((b) => b.x));
-        const maxX = Math.max(...boxes.map((b) => b.x + b.width));
-        const minY = Math.min(...boxes.map((b) => b.y));
-        const maxY = Math.max(...boxes.map((b) => b.y + b.height));
-        const grad = svg.querySelector('linearGradient[id$="-pf"]');
-        if (grad) {
-          grad.setAttribute('gradientUnits', 'userSpaceOnUse');
-          grad.setAttribute('x1', minX);
-          grad.setAttribute('y1', minY);
-          grad.setAttribute('x2', maxX);
-          grad.setAttribute('y2', maxY);
-        }
-      }
-    } catch (err) {
-      /* keep the whole word if metrics are unavailable */
-    }
-  });
 }

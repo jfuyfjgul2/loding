@@ -9,15 +9,16 @@
    Mark space is 200 × 200; the artwork occupies y 32.8…167.2. */
 
 import { defs as coreDefs, scoped } from './core.js';
-import { wordBlock, progressBar, progressRing, letterReveal } from './type.js';
+import { wordBlock, progressBar, letterReveal } from './type.js';
 
 export const ART_SRC = './assets/brand/xdars-mark.png';
 export const MASK_SRC = './assets/brand/xdars-mask.png';
-export const ART = { x: 0, y: 32.8, w: 200, h: 134.4 };
+/* 900 × 561 artwork, fitted to the 200-unit mark width and centred vertically. */
+export const ART = { x: 0, y: 37.67, w: 200, h: 124.66 };
 
-/** Sparkle centre and ribbon crossing, in mark space. */
-export const SPARK = { x: 183, y: 43 };
-export const CROSS = { x: 104, y: 103 };
+/** Glint inside the orbit and the point where the ribbon crosses the X, in mark space. */
+export const SPARK = { x: 170, y: 58 };
+export const CROSS = { x: 104, y: 100 };
 
 const ATTRS = `x="${ART.x}" y="${ART.y}" width="${ART.w}" height="${ART.h}"`;
 
@@ -94,37 +95,20 @@ export function composeArt(uid, { mode = 'lockup', layers = '', w = '', css = ''
 
 /* ------------------------------------------------------------ wordmark */
 
-export function wordLayer(uid, mode, { faSize = 32, ring = false, variant = 'row' } = {}) {
+export function wordLayer(uid, mode) {
   if (mode === 'mark') return '';
-  return (
-    wordBlock(uid, { variant, faSize, wipe: true }).html +
-    (ring ? progressRing(uid, { r: 94 }) : progressBar(uid, { x: 196, y: 188, w: 68 }))
-  );
+  return wordBlock(uid).html + progressBar(uid, { x: 196, y: 188, w: 68 });
 }
 
-/** Shared reveal for the wordmark, the rule, «درس» and the loader. */
-export function wordCss(uid, dur, { from = 58, hold = 94, ring = false } = {}) {
-  const css = [
-    `& .rule{stroke-dasharray:100;stroke-dashoffset:0;animation:${uid}-rule ${dur}s cubic-bezier(.5,0,.2,1) infinite;animation-fill-mode:backwards}`,
-    `& .fa-wipe{transform:scaleX(1);animation:${uid}-fa ${dur}s cubic-bezier(.62,0,.2,1) infinite;animation-fill-mode:backwards}`,
-    `@keyframes ${uid}-rule{0%,${from - 6}%{stroke-dashoffset:100}${from + 8}%,100%{stroke-dashoffset:0}}`,
-    `@keyframes ${uid}-fa{0%,${from + 6}%{transform:scaleX(0)}${from + 20}%,100%{transform:scaleX(1)}}`,
+/** Shared reveal for the wordmark and the loader. */
+export function wordCss(uid, dur, { from = 58, hold = 94 } = {}) {
+  return [
     letterReveal(uid, { dur, from, step: 3.4, span: 14, hold }),
-  ];
-  if (ring) {
-    css.push(
-      `& .ring-fill{transform-box:fill-box;transform-origin:center;stroke-dasharray:100;stroke-dashoffset:0;animation:${uid}-ring ${dur}s linear infinite;animation-fill-mode:backwards}`,
-      `@keyframes ${uid}-ring{0%{stroke-dashoffset:100}${hold}%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}`
-    );
-  } else {
-    css.push(
-      `& .prog-fill{transform-box:fill-box;transform-origin:right;transform:scaleX(1);animation:${uid}-prog ${dur}s linear infinite;animation-fill-mode:backwards}`,
-      `& .prog-dot{opacity:1;animation:${uid}-dot ${dur}s linear infinite;animation-fill-mode:backwards}`,
-      `@keyframes ${uid}-prog{0%{transform:scaleX(0)}${hold}%{transform:scaleX(1)}100%{transform:scaleX(1)}}`,
-      `@keyframes ${uid}-dot{0%{opacity:0;transform:translateX(0)}4%{opacity:1}${hold}%{opacity:1;transform:translateX(-68px)}100%{opacity:1;transform:translateX(-68px)}}`
-    );
-  }
-  return css.join('\n');
+    `& .prog-fill{transform-box:fill-box;transform-origin:right;transform:scaleX(1);animation:${uid}-prog ${dur}s linear infinite;animation-fill-mode:backwards}`,
+    `& .prog-dot{opacity:1;animation:${uid}-dot ${dur}s linear infinite;animation-fill-mode:backwards}`,
+    `@keyframes ${uid}-prog{0%{transform:scaleX(0)}${hold}%{transform:scaleX(1)}100%{transform:scaleX(1)}}`,
+    `@keyframes ${uid}-dot{0%{opacity:0;transform:translateX(0)}4%{opacity:1}${hold}%{opacity:1;transform:translateX(-68px)}100%{opacity:1;transform:translateX(-68px)}}`,
+  ].join('\n');
 }
 
 /** Standard dissolve at the end of the loop so 0% and 100% match. */
