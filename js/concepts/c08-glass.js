@@ -1,4 +1,4 @@
-import { compose, bars, word } from '../core.js';
+import { compose, word, ribbons } from '../core.js';
 
 export default {
   id: 'glass',
@@ -20,17 +20,17 @@ export default {
         <stop offset=".58" stop-color="#FFFFFF" stop-opacity=".9"/>
         <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
-      <mask id="${uid}-xmask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="200">
-        <g>${bars(uid, { stroke: '#FFFFFF', gloss: false })}</g>
+      <mask id="${uid}-xmask" maskUnits="userSpaceOnUse" x="-160" y="-60" width="560" height="320">
+        ${ribbons(uid, { fill: '#FFFFFF' })}
       </mask>
     </defs>`;
 
     const mark = `
       <circle class="halo" cx="100" cy="100" r="94" fill="url(#${uid}-halo)"/>
-      <g class="shadow" filter="url(#${uid}-blur)" opacity=".55">${bars(uid, { stroke: '#7C3AED', width: 30, gloss: false })}</g>
+      <g class="shadow" filter="url(#${uid}-blur)" opacity=".55"><g transform="translate(2 9)">${ribbons(uid, { fill: '#7C3AED' })}</g></g>
       <g class="glass">
-        <g class="rim">${bars(uid, { stroke: '#FFFFFF', width: 30, gloss: false, extra: 'opacity=".55"' })}</g>
-        <g class="fill">${bars(uid, { stroke: `url(#${uid}-glass)`, width: 26, gloss: false })}</g>
+        <g class="rim">${ribbons(uid, { fill: '#FFFFFF', scale: 1.1 })}</g>
+        <g class="fill">${ribbons(uid, { fill: `url(#${uid}-glass)` })}</g>
       </g>
       <g mask="url(#${uid}-xmask)">
         <rect class="sweep" x="-140" y="-40" width="86" height="280" fill="url(#${uid}-sheen)" opacity=".9"/>
@@ -40,7 +40,7 @@ export default {
 
     const css = `
       & .glass{animation:${uid}-in 6.8s cubic-bezier(.2,.8,.2,1) infinite}
-      & .rim line{stroke:var(--rim);opacity:.6}
+      & .rim path{fill:var(--rim);opacity:.6}
       & .sweep{animation:${uid}-sweep 6.8s cubic-bezier(.5,0,.25,1) infinite}
       & .halo{opacity:0;transform-box:view-box;transform-origin:100px 100px;animation:${uid}-halo 6.8s ease-out infinite}
       & .glyph{

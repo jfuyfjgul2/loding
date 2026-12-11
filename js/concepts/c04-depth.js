@@ -35,9 +35,10 @@ export default {
         transform:translateZ(calc(var(--z) * var(--u)));
       }
       & .sl i{
-        position:absolute;left:calc(5 * var(--u));top:calc(50% - 13.5 * var(--u));
-        width:calc(190 * var(--u));height:calc(27 * var(--u));border-radius:999px;
-        background:linear-gradient(118deg,#6D28D9,#9333EA 42%,#DB2777);
+        position:absolute;left:calc(5 * var(--u));top:calc(50% - 18 * var(--u));
+        width:calc(190 * var(--u));height:calc(36 * var(--u));
+        clip-path:polygon(0 50%,5% 14%,18% 2%,50% 0,82% 2%,95% 14%,100% 50%,95% 86%,82% 98%,50% 100%,18% 98%,5% 86%);
+        background:linear-gradient(118deg,#5B21B6,#8B5CF6 34%,#C026D3 66%,#EC4899);
         transform:rotate(45deg);
       }
       & .sl i:last-child{transform:rotate(-45deg)}

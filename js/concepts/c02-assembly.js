@@ -1,4 +1,4 @@
-import { compose, bars, word, barQuads, BARS } from '../core.js';
+import { compose, bars, word, ribbonD } from '../core.js';
 
 export default {
   id: 'assembly',
@@ -8,27 +8,25 @@ export default {
   explode: true,
   desc: 'هشت قطعهٔ نورانی از بیرون کادر با شتاب به مرکز می‌رسند، مثل یک مکانیزم دقیق روی هم قفل می‌شوند و در همان جرقه، «Xdars» شکل می‌گیرد.',
   build(uid, mode) {
-    const quads = [];
-    for (let i = 0; i < 4; i++) quads.push(barQuads(BARS[0], 4)[i], barQuads(BARS[1], 4)[i]);
+    const SEG = [[0, 0.3], [0.25, 0.55], [0.5, 0.8], [0.75, 1]];
+    const pieces = [];
+    for (let s = 0; s < 4; s++) {
+      pieces.push({ d: ribbonD(0, { t0: SEG[s][0], t1: SEG[s][1], n: 9 }), g: 'gu' });
+      pieces.push({ d: ribbonD(1, { t0: SEG[s][0], t1: SEG[s][1], n: 9 }), g: 'gu2' });
+    }
 
-    const shards = quads.map((d, i) => {
+    const shards = pieces.map((pc, i) => {
       const ang = (i * 137.5 + 22) * (Math.PI / 180);
       const dist = 150 + (i % 3) * 45;
       const dx = Math.round(Math.cos(ang) * dist);
       const dy = Math.round(Math.sin(ang) * dist);
       const r = Math.round((i % 2 ? 1 : -1) * (65 + i * 11));
-      return `<path class="shard" style="--dx:${dx}px;--dy:${dy}px;--r:${r}deg;--i:${i}" d="${d}" fill="url(#${uid}-gu)"/>`;
+      return `<path class="shard" style="--dx:${dx}px;--dy:${dy}px;--r:${r}deg;--i:${i}" d="${pc.d}" fill="url(#${uid}-${pc.g})"/>`;
     }).join('');
-
-    const caps = BARS.flatMap((b) => [
-      `<circle class="cap" cx="${b.x1}" cy="${b.y1}" r="13.5"/>`,
-      `<circle class="cap" cx="${b.x2}" cy="${b.y2}" r="13.5"/>`,
-    ]).join('');
 
     const mark = `
       <circle class="halo" cx="100" cy="100" r="92" fill="url(#${uid}-halo)"/>
       <g class="shards">${shards}</g>
-      <g class="caps" fill="url(#${uid}-gu)">${caps}</g>
       <g class="lockup">${bars(uid)}</g>
       <circle class="flash" cx="100" cy="100" r="26" fill="none" stroke="url(#${uid}-g)" stroke-width="2.5"/>
       <circle class="spark" cx="100" cy="100" r="5" fill="#F5D0FE"/>`;
@@ -42,8 +40,6 @@ export default {
         animation-delay:calc(var(--i) * .055s);
         animation-fill-mode:backwards;
       }
-      & .caps{animation:${uid}-caps 6.2s linear infinite}
-      & .cap{opacity:1}
       & .lockup{opacity:1;animation:${uid}-lockup 6.2s linear infinite}
       @keyframes ${uid}-lockup{0%,45%{opacity:0}49%,92%{opacity:1}97%,100%{opacity:0}}
       & .halo{opacity:0;transform-box:view-box;transform-origin:100px 100px;animation:${uid}-halo 6.2s ease-out infinite}
@@ -64,7 +60,6 @@ export default {
         88%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}
         96%,100%{opacity:0;transform:scale(.94)}
       }
-      @keyframes ${uid}-caps{0%,40%{opacity:0}47%,92%{opacity:1}97%,100%{opacity:0}}
       @keyframes ${uid}-halo{
         0%,42%{opacity:0;transform:scale(.7)}
         52%{opacity:.95;transform:scale(1)}

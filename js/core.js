@@ -1,21 +1,85 @@
 /* Shared geometry + SVG helpers for every Xdars motion concept.
    The mark is authored in a 200×200 box; the wordmark sits at x≈208…392.
-   Visual language follows the Xdars logo: two glossy 3D ribbons crossing,
-   violet → magenta → pink, with a light-catching top edge and a cast shadow. */
+
+   The X is the logo's X: two tapered ribbons that are widest where they cross
+   and narrow to near-points at the tips, each with a gentle bow — not two
+   uniform bars forming a multiplication sign. Every ribbon is a filled path;
+   the stroke-driven reveals keep working because each ribbon is shown through
+   a mask whose centreline carries the `.bar b{n}` classes. */
 
 export const BARS = [
+  { x1: 34, y1: 166, x2: 166, y2: 34 },
   { x1: 34, y1: 34, x2: 166, y2: 166 },
-  { x1: 166, y1: 34, x2: 34, y2: 166 },
 ];
-
-export const BAR_W = 27;
-export const BAR_LEN = 186.68;
 
 /** The wordmark. Latin, tracked wide, exactly like the logo lockup. */
 export const WORD = 'Xdars';
 
 /** Replace the scope token `&` with the instance class so each mount is isolated. */
 export const scoped = (uid, css) => css.replace(/&/g, '.' + uid);
+
+/* ---------- ribbon geometry ----------
+   a = start tip, b = end tip, c = quadratic control point (the bow),
+   peak = where the ribbon is thickest along its own length. */
+
+const ARM = [
+  { a: [34, 166], b: [166, 34], c: [108, 111], peak: 0.46 },
+  { a: [34, 34], b: [166, 166], c: [92, 89], peak: 0.54 },
+];
+
+const MAXHW = 18;
+const N = 17;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function armPoint(arm, t) {
+  const u = 1 - t;
+  return [
+    u * u * arm.a[0] + 2 * u * t * arm.c[0] + t * t * arm.b[0],
+    u * u * arm.a[1] + 2 * u * t * arm.c[1] + t * t * arm.b[1],
+  ];
+}
+
+/** Ribbon half-width at t: thick at the peak, tapering to a near-point. */
+function armHalf(i, t) {
+  const p = ARM[i].peak;
+  const u = t < p ? t / p : (1 - t) / (1 - p);
+  return MAXHW * (0.16 + 0.84 * Math.pow(Math.sin((u * Math.PI) / 2), 0.85));
+}
+
+export function armPath(i) {
+  const { a, b, c } = ARM[i];
+  return `M${a[0]} ${a[1]}Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`;
+}
+
+/** Filled ribbon path. `shift` slides the band across its normal, `scale` thins it. */
+export function ribbonD(i, { t0 = 0, t1 = 1, n = N, shift = 0, scale = 1 } = {}) {
+  const pts = Array.from({ length: n }, (_, k) => {
+    const t = lerp(t0, t1, k / (n - 1));
+    return { t, p: armPoint(ARM[i], t) };
+  });
+  const left = [];
+  const right = [];
+  for (let k = 0; k < pts.length; k++) {
+    const { t, p } = pts[k];
+    const prev = pts[Math.max(0, k - 1)].p;
+    const next = pts[Math.min(pts.length - 1, k + 1)].p;
+    let dx = next[0] - prev[0];
+    let dy = next[1] - prev[1];
+    const L = Math.hypot(dx, dy) || 1;
+    dx /= L;
+    dy /= L;
+    const nx = -dy;
+    const ny = dx;
+    const hw = armHalf(i, t) * scale;
+    const off = armHalf(i, t) * shift;
+    const cx = p[0] + nx * off;
+    const cy = p[1] + ny * off;
+    left.push([cx + nx * hw, cy + ny * hw]);
+    right.push([cx - nx * hw, cy - ny * hw]);
+  }
+  const f = (arr) => arr.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L');
+  return `M${f(left)}L${f(right.reverse())}Z`;
+}
 
 export function defs(uid) {
   return `<defs>
@@ -31,19 +95,31 @@ export function defs(uid) {
       <stop offset=".68" stop-color="#9333EA"/>
       <stop offset="1" stop-color="#5B21B6"/>
     </linearGradient>
-    <linearGradient id="${uid}-gu" gradientUnits="userSpaceOnUse" x1="28" y1="22" x2="174" y2="180">
-      <stop offset="0" stop-color="#7C3AED"/>
-      <stop offset=".3" stop-color="#A855F7"/>
-      <stop offset=".58" stop-color="#D946EF"/>
-      <stop offset=".82" stop-color="#EC4899"/>
+    <linearGradient id="${uid}-gu" gradientUnits="userSpaceOnUse" x1="34" y1="166" x2="166" y2="34">
+      <stop offset="0" stop-color="#5B21B6"/>
+      <stop offset=".28" stop-color="#8B5CF6"/>
+      <stop offset=".55" stop-color="#C026D3"/>
+      <stop offset=".8" stop-color="#EC4899"/>
       <stop offset="1" stop-color="#FB7185"/>
     </linearGradient>
-    <linearGradient id="${uid}-gu2" gradientUnits="userSpaceOnUse" x1="172" y1="22" x2="26" y2="180">
+    <linearGradient id="${uid}-gu2" gradientUnits="userSpaceOnUse" x1="34" y1="34" x2="166" y2="166">
       <stop offset="0" stop-color="#F472B6"/>
-      <stop offset=".26" stop-color="#E0399B"/>
-      <stop offset=".56" stop-color="#C026D3"/>
-      <stop offset=".82" stop-color="#9333EA"/>
+      <stop offset=".26" stop-color="#EC4899"/>
+      <stop offset=".54" stop-color="#C026D3"/>
+      <stop offset=".8" stop-color="#9333EA"/>
       <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="${uid}-sh1" gradientUnits="userSpaceOnUse" x1="44" y1="156" x2="156" y2="44">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".08"/>
+      <stop offset=".34" stop-color="#FFFFFF" stop-opacity=".78"/>
+      <stop offset=".72" stop-color="#FDF4FF" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="${uid}-sh2" gradientUnits="userSpaceOnUse" x1="44" y1="44" x2="156" y2="156">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".7"/>
+      <stop offset=".38" stop-color="#FDF4FF" stop-opacity=".42"/>
+      <stop offset=".76" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/>
     </linearGradient>
     <linearGradient id="${uid}-gsoft" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
@@ -69,30 +145,35 @@ export function defs(uid) {
   </defs>`;
 }
 
-/* ---------- the X mark ----------
-   Each arm is built from four stacked strokes so it reads as a real ribbon:
-   a cast shadow underneath, the gradient body, a soft gloss band and a thin
-   specular line along the lit top edge. Every layer carries the `.bar b{n}`
-   classes, so all of a concept's stroke animations move them in lockstep. */
+/* ---------- the mark ---------- */
 
-export function bars(uid, { cls = 'bar', width = BAR_W, stroke = null, extra = '', gloss = true } = {}) {
-  const arm = (b, i) => {
+/** One ribbon with its cast shadow, body, gloss band and specular edge. */
+export function ribbonLayers(uid, i, { gloss = true } = {}) {
+  const body = ribbonD(i);
+  const cast = `<g transform="translate(2 8)" opacity=".45"><path d="${body}" style="fill:var(--xd-cast,#160825)"/></g>`;
+  const sheen = `<path d="${ribbonD(i, { shift: -0.34, scale: 0.34 })}" fill="url(#${uid}-sh${i + 1})"/>`;
+  const spec = `<path d="${ribbonD(i, { shift: -0.62, scale: 0.11 })}" fill="#FFFFFF" opacity=".8"/>`;
+  return `${gloss ? cast : ''}<path d="${body}" fill="url(#${uid}-gu${i ? '2' : ''})"/>${gloss ? sheen + spec : ''}`;
+}
+
+/** Both ribbons as plain filled paths (for masks, ghosts and flat recolours). */
+export function ribbons(uid, { fill = '#FFFFFF', extra = '', scale = 1 } = {}) {
+  return ARM.map(
+    (_, i) => `<path d="${ribbonD(i, { scale })}" fill="${fill}" ${extra}/>`
+  ).join('');
+}
+
+/** The animated mark: each ribbon masked by a stroke that carries `.bar b{n}`,
+    so a concept's own stroke animation still draws the ribbon in. */
+export function bars(uid, { cls = 'bar', gloss = true } = {}) {
+  return ARM.map((_, i) => {
     const n = i + 1;
-    const s = stroke || `url(#${uid}-gu${i ? '2' : ''})`;
-    const main = `<line class="${cls} b${n}" x1="${b.x1}" y1="${b.y1}" x2="${b.x2}" y2="${b.y2}" ` +
-      `stroke="${s}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
-    if (!gloss) return main;
-
-    return `<line class="${cls} b${n} cast" x1="${b.x1}" y1="${b.y1 + 8}" x2="${b.x2}" y2="${b.y2 + 8}" ` +
-        `style="stroke:var(--xd-cast,#190A2C)" stroke-width="${(width * 1.02).toFixed(1)}" stroke-linecap="round"/>` +
-      main +
-      `<line class="${cls} b${n} gloss" x1="${b.x1}" y1="${b.y1 - 6}" x2="${b.x2}" y2="${b.y2 - 6}" ` +
-        `style="stroke:var(--xd-gloss,rgba(255,255,255,.42))" stroke-width="${(width * 0.34).toFixed(1)}" stroke-linecap="round"/>` +
-      `<line class="${cls} b${n} spec" x1="${b.x1 + 5}" y1="${b.y1 - 8.5}" x2="${b.x2 - 5}" y2="${b.y2 - 8.5}" ` +
-        `stroke="#FFFFFF" stroke-width="${(width * 0.11).toFixed(1)}" stroke-linecap="round" opacity=".85"/>`;
-  };
-
-  return BARS.map(arm).join('');
+    return `<mask id="${uid}-xm${n}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="520" height="320">
+        <path class="${cls} b${n}" d="${armPath(i)}" pathLength="187" fill="none"
+          stroke="#FFFFFF" stroke-width="80" stroke-linecap="round"/>
+      </mask>
+      <g mask="url(#${uid}-xm${n})">${ribbonLayers(uid, i, { gloss })}</g>`;
+  }).join('');
 }
 
 export function word(uid, { size = 58, x = 300, y = 118, cls = '', fill = null, weight = 800, track = 184 } = {}) {
@@ -113,33 +194,6 @@ export function compose(uid, { mark = '', w = '', mode = 'lockup', css = '', cls
 }
 
 /* ---------- geometry helpers ---------- */
-
-/** Split a bar into n overlapping quads so pieces read as one solid when joined. */
-export function barQuads(b, n, halfW = BAR_W / 2, pad = 0.055) {
-  const dx = b.x2 - b.x1;
-  const dy = b.y2 - b.y1;
-  const L = Math.hypot(dx, dy);
-  const ux = dx / L;
-  const uy = dy / L;
-  const px = -uy * halfW;
-  const py = ux * halfW;
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const t0 = Math.max(0, i / n - pad);
-    const t1 = Math.min(1, (i + 1) / n + pad);
-    const ax = b.x1 + dx * t0;
-    const ay = b.y1 + dy * t0;
-    const bx = b.x1 + dx * t1;
-    const by = b.y1 + dy * t1;
-    out.push(
-      `M${(ax + px).toFixed(1)} ${(ay + py).toFixed(1)}` +
-      `L${(bx + px).toFixed(1)} ${(by + py).toFixed(1)}` +
-      `L${(bx - px).toFixed(1)} ${(by - py).toFixed(1)}` +
-      `L${(ax - px).toFixed(1)} ${(ay - py).toFixed(1)}Z`
-    );
-  }
-  return out;
-}
 
 /** Filled ribbon/band around a polyline. Same command structure for any point count → SMIL-morphable. */
 export function band(points, halfW) {

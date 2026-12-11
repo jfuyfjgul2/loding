@@ -1,4 +1,4 @@
-import { compose, bars, word } from '../core.js';
+import { compose, bars, word, ribbons } from '../core.js';
 
 export default {
   id: 'signal',
@@ -36,8 +36,8 @@ export default {
       <rect class="scan" x="6" y="6" width="388" height="2" fill="url(#${uid}-scan)"/>`;
 
     const ghosts = `
-      <g class="ghost cy">${bars(uid, { stroke: `url(#${uid}-glow)`, width: 28, gloss: false })}</g>
-      <g class="ghost pk">${bars(uid, { stroke: `url(#${uid}-glow2)`, width: 28, gloss: false })}</g>`;
+      <g class="ghost cy">${ribbons(uid, { fill: `url(#${uid}-glow)` })}</g>
+      <g class="ghost pk">${ribbons(uid, { fill: `url(#${uid}-glow2)` })}</g>`;
 
     const mark = `
       ${frame}
@@ -53,7 +53,7 @@ export default {
       & .hudgrid{animation:${uid}-fade 7s linear infinite}
       & .scan{animation:${uid}-scan 7s cubic-bezier(.42,0,.58,1) infinite;opacity:.85}
       & .main{animation:${uid}-boot 7s steps(1,end) infinite}
-      & .main line{stroke-dasharray:187;animation:${uid}-draw 7s cubic-bezier(.6,0,.28,1) infinite}
+      & .main path.bar{stroke-dasharray:187;animation:${uid}-draw 7s cubic-bezier(.6,0,.28,1) infinite}
       & .main .b2{animation-name:${uid}-draw2}
       & .ghost{opacity:0;mix-blend-mode:screen}
       & .cy{animation:${uid}-glitch 7s steps(1,end) infinite}

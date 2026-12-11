@@ -1,4 +1,4 @@
-import { compose, word, BARS } from '../core.js';
+import { compose, word, ribbonLayers } from '../core.js';
 
 export default {
   id: 'gate',
@@ -8,19 +8,9 @@ export default {
   explode: false,
   desc: 'X مثل یک دروازهٔ نوری از هم باز می‌شود؛ از دل شکاف، «Xdars» کوچک بیرون می‌آید، رشد می‌کند و جای می‌گیرد، بعد دروازه آرام بسته می‌شود.',
   build(uid, mode) {
-    const halves = BARS.map(
-      (b, i) =>
-        `<g class="half h${i + 1}">
-          <line x1="${b.x1}" y1="${b.y1 + 8}" x2="${b.x2}" y2="${b.y2 + 8}"
-            style="stroke:var(--xd-cast,#190A2C)" stroke-width="27" stroke-linecap="round"/>
-          <line x1="${b.x1}" y1="${b.y1}" x2="${b.x2}" y2="${b.y2}"
-            stroke="url(#${uid}-gu${i ? '2' : ''})" stroke-width="27" stroke-linecap="round"/>
-          <line x1="${b.x1}" y1="${b.y1 - 6}" x2="${b.x2}" y2="${b.y2 - 6}"
-            style="stroke:var(--xd-gloss,rgba(255,255,255,.42))" stroke-width="9" stroke-linecap="round"/>
-          <line x1="${b.x1 + 5}" y1="${b.y1 - 8.5}" x2="${b.x2 - 5}" y2="${b.y2 - 8.5}"
-            stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-        </g>`
-    ).join('');
+    const halves = [0, 1]
+      .map((i) => `<g class="half h${i + 1}">${ribbonLayers(uid, i)}</g>`)
+      .join('');
 
     const mark = `
       <circle class="halo" cx="100" cy="100" r="94" fill="url(#${uid}-halo)"/>
