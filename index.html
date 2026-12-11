@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Xdars — هویت متحرک برند</title>
+<meta name="description" content="کانسپت «ساخت» روی آیکون رسمی Xdars، همراه با شش اجرای تایپوگرافی از واژه‌نشان dars." />
+<link rel="preload" href="./assets/fonts/Estedad-VF.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./assets/brand/xdars-mark.png" as="image" />
+<link rel="preload" href="./assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./css/app.css" />
+</head>
+<body data-bg="light">
+<div class="aura" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brandmark" id="brandMark" role="img" aria-label="لوگوی Xdars | اکس‌درس"></div>
+    </div>
+    <div class="topmeta">
+      <span class="pill" id="rmChip" hidden>کاهش حرکت فعال است</span>
+      <span class="pill ghost">کانسپت ۰۱ · ساخت</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>هویت متحرک <bdi>Xdars</bdi></h1>
+    <p>روی یک طرح متمرکز شده‌ایم: <b>ساخت</b>. نشان رسمی در سه پاس ترسیم می‌شود و بعد واژه‌نشان <bdi>dars</bdi> از همان نور بیرون می‌آید. تصویر X همان فایل تازهٔ پیوست است، دست‌نخورده و بدون بازطراحی.</p>
+    <div class="hero-tags">
+      <span>آیکون رسمی، دست‌نخورده</span><span>یک کانسپت حرکتی</span><span>شش اجرای واژه‌نشان</span><span>SVG + CSS</span><span>بدون فونت آنلاین</span><span>کاهش حرکت</span>
+    </div>
+  </section>
+
+  <div class="controls" id="controls">
+    <div class="seg" id="bgSeg" role="group" aria-label="پس‌زمینهٔ پیش‌نمایش">
+      <button type="button" data-bg="light" aria-pressed="true">پس‌زمینهٔ روشن</button>
+      <button type="button" data-bg="dark" aria-pressed="false">پس‌زمینهٔ تیره</button>
+    </div>
+    <button type="button" class="btn ghost" id="motionBtn" aria-pressed="true">حرکت: روشن</button>
+    <button type="button" class="btn ghost" id="monoBtn" aria-pressed="false">تک‌رنگ</button>
+  </div>
+
+  <section class="showcase">
+    <article class="card">
+      <div class="card-top">
+        <span class="num" id="shNum">۰۱</span>
+        <div class="ttl"><h3 id="shName">ساخت</h3><span class="en" id="shEn">Construct</span></div>
+        <div class="grow"></div>
+        <button type="button" class="btn ghost small" id="shOpen">نمایش بزرگ</button>
+      </div>
+      <div class="stage card-stage size-l" id="mainStage"></div>
+      <div class="card-foot">
+        <div class="foot-txt">
+          <p id="shDesc"></p>
+          <ul class="tags" id="shTags"></ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="scale" id="scale">
+    <div class="sec-head">
+      <h2>سنجش مقیاس</h2>
+      <p>همان طرح، در اندازه‌هایی که واقعاً استفاده می‌شود.</p>
+    </div>
+    <div class="scale-row" id="scaleRow"></div>
+  </section>
+
+  <section class="typo" id="typo">
+    <div class="sec-head">
+      <h2>واژه‌نشان dars · شش اجرا</h2>
+      <p>یک واژه، شش صدا. انتخاب نهایی روی <b>استداد ۸۰۰</b> نشست و همین اجرا در قفل برند می‌نشیند؛ بقیه برای مقایسه کنار هم مانده‌اند.</p>
+    </div>
+    <div class="type-grid" id="typeGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <p>این صفحه فقط کانسپت «ساخت» را نشان می‌دهد؛ هنوز هیچ لودینگی در اپ فعال نشده است.</p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div class="modal-title">
+        <span class="num" id="mNum"></span>
+        <h3 id="mName"></h3>
+        <span class="en" id="mEn"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="iconbtn" id="mFull" title="تمام‌صفحه" aria-label="نمایش تمام‌صفحه">⛶</button>
+        <button type="button" class="iconbtn" data-close title="بستن">✕</button>
+      </div>
+    </div>
+    <div class="stage size-l" id="mStage"></div>
+    <div class="modal-bar">
+      <div class="seg" id="mSizeSeg" role="group" aria-label="اندازهٔ نمایش">
+        <button type="button" data-size="l" aria-pressed="true">بزرگ</button>
+        <button type="button" data-size="m" aria-pressed="false">متوسط</button>
+        <button type="button" data-size="s" aria-pressed="false">کوچک</button>
+        <button type="button" data-size="mark" aria-pressed="false">فقط نماد</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="mDesc"></p>
+      <ul class="tags" id="mTags"></ul>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
