@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Xdars — سه کانسپت سیستم لودینگ</title>
+<meta name="description" content="پروتوتایپ مستقل سه سیستم لودینگ برای برند Xdars، ساخته‌شده روی آیکون رسمی و دست‌نخوردهٔ برند." />
+<link rel="preload" href="./assets/fonts/Estedad-VF.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./css/loading-lab.css" />
+</head>
+<body data-bg="light">
+<div class="lab-aura" aria-hidden="true"></div>
+
+<div class="lab-shell">
+  <header class="lab-head">
+    <div>
+      <span class="lab-kicker">پروتوتایپ مستقل · بدون اتصال به محصول</span>
+      <h1>سه کانسپت سیستم لودینگ</h1>
+      <p>هر سه طرح روی همان آیکون رسمی و دست‌نخوردهٔ Xdars ساخته شده‌اند؛ هیچ‌کدام هنوز در محصول فعال نیست و طرح قبلی در گالری هویت سر جای خودش مانده است.</p>
+    </div>
+    <a class="lab-back" href="./index.html">گالری هویت (نسخهٔ قدیمی)</a>
+  </header>
+
+  <div class="lab-controls">
+    <div class="ctl-group">
+      <span class="ctl-label">کانسپت</span>
+      <div class="seg" id="viewSeg" role="group" aria-label="انتخاب کانسپت">
+        <button type="button" data-view="living" aria-pressed="true"><b>A</b> برند زنده</button>
+        <button type="button" data-view="quantum" aria-pressed="false"><b>B</b> حرکت کوانتومی</button>
+        <button type="button" data-view="minimal" aria-pressed="false"><b>C</b> مینیمال ممتاز</button>
+        <button type="button" data-view="all" aria-pressed="false"><b>⧉</b> مقایسه</button>
+      </div>
+    </div>
+
+    <div class="ctl-group">
+      <span class="ctl-label">پس‌زمینه</span>
+      <div class="seg" id="bgSeg" role="group" aria-label="پس‌زمینهٔ پیش‌نمایش">
+        <button type="button" data-bg="light" aria-pressed="true">روشن</button>
+        <button type="button" data-bg="dark" aria-pressed="false">تیره</button>
+      </div>
+    </div>
+
+    <div class="ctl-group">
+      <span class="ctl-label">نمایش</span>
+      <div class="seg" id="modeSeg" role="group" aria-label="حالت نمایش">
+        <button type="button" data-mode="lockup" aria-pressed="true">آیکون + نام</button>
+        <button type="button" data-mode="mark" aria-pressed="false">فقط آیکون</button>
+      </div>
+    </div>
+
+    <div class="ctl-group">
+      <span class="ctl-label">اندازه</span>
+      <div class="seg" id="deviceSeg" role="group" aria-label="اندازهٔ نمایش">
+        <button type="button" data-device="desktop" aria-pressed="true">دسکتاپ</button>
+        <button type="button" data-device="tablet" aria-pressed="false">تبلت</button>
+        <button type="button" data-device="mobile" aria-pressed="false">موبایل</button>
+      </div>
+    </div>
+
+    <div class="ctl-group">
+      <span class="ctl-label">حرکت</span>
+      <div class="seg" id="motionSeg" role="group" aria-label="روشن و خاموش کردن حرکت">
+        <button type="button" data-motion="on" aria-pressed="true">روشن</button>
+        <button type="button" data-motion="off" aria-pressed="false">کاهش</button>
+      </div>
+      <button type="button" class="btn-replay" id="replayBtn">پخش مجدد چرخه</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="lab-view">
+      <div class="device" id="device" data-device="desktop">
+        <div class="lab-grid" id="labGrid" data-cols="1"></div>
+        <span class="device-cap" id="deviceCap">دسکتاپ · ۱۲۰۰ پیکسل</span>
+      </div>
+    </section>
+
+    <section class="lab-sizes-wrap">
+      <div class="sec-head">
+        <h2>اندازه‌های واقعی</h2>
+        <p>همان طرح در اندازه‌ای که داخل صفحه استفاده می‌شود.</p>
+      </div>
+      <div class="lab-sizes" id="labSizes"></div>
+    </section>
+  </main>
+
+  <footer class="lab-foot">
+    <p>این صفحه فقط برای مقایسه است؛ هیچ لودینگی در محصول فعال نشده و هیچ درخواست شبکه‌ای به سرویس‌های واقعی نمی‌رود. طرح قبلی در <a href="./index.html">گالری هویت</a> دست‌نخورده مانده است.</p>
+  </footer>
+</div>
+
+<script type="module" src="./js/loading/lab.js"></script>
+</body>
+</html>
