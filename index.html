@@ -3,23 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
 <title>Xdars — هویت متحرک برند</title>
-<meta name="description" content="گالری کانسپت‌های متحرک هویت برند اکس‌درس؛ ترکیب خلاقانه حرف X سه‌بعدی و واژه Xdars." />
-<link rel="preload" href="./assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+<meta name="description" content="گالری کانسپت‌های متحرک هویت برند اکس‌درس؛ لوگوتایپ اختصاصی، نماد X و واژهٔ فارسی «درس» در یک فرم واحد." />
+<link rel="preload" href="./assets/fonts/Estedad-VF.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="./css/app.css" />
 </head>
-<body data-bg="dark">
+<body data-bg="light">
 <div class="aura" aria-hidden="true"></div>
 
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <div class="brandmark" id="brandMark" aria-hidden="true"></div>
-      <div class="brandtxt">
-        <strong>Xdars</strong>
-        <span>اکس‌درس</span>
-      </div>
+      <div class="brandmark" id="brandMark" role="img" aria-label="لوگوی Xdars | اکس‌درس"></div>
     </div>
     <div class="topmeta">
       <span class="pill" id="rmChip" hidden>کاهش حرکت فعال است</span>
@@ -28,23 +25,30 @@
   </header>
 
   <section class="hero">
-    <h1>هویت متحرک Xdars</h1>
-    <p>دوازده کانسپت متحرک برای نماد اکس‌درس؛ جایی که حرف <b>X</b> و واژهٔ <b>Xdars</b> به یک فرم واحد تبدیل می‌شوند. همهٔ طرح‌ها همین حالا زنده و در حال اجرا هستند — تماشا کن، کنار هم بگذار و طرح موردعلاقه‌ات را علامت بزن.</p>
+    <h1>هویت متحرک <bdi>Xdars</bdi></h1>
+    <p>یک لوگوتایپ اختصاصی، نماد <b>X</b> ساخته‌شده از روبان، و واژهٔ فارسی <b>«درس»</b> که بخشی از خود نشان است — نه یک برچسب کنار آن. دوازده کانسپت، دوازده زبان حرکت متفاوت؛ از ترسیم تدریجی و ماسک تا عمق و دگردیسی.</p>
     <div class="hero-tags">
-      <span>SVG + CSS</span><span>بدون کتابخانهٔ سنگین</span><span>فارسی و RTL</span><span>کاهش حرکت</span><span>از نماد تا لودینگ</span>
+      <span>لوگوتایپ اختصاصی</span><span>متن فارسی استداد</span><span>۹ مارک متمایز</span><span>SVG + CSS</span><span>بدون فونت آنلاین</span><span>کاهش حرکت</span>
     </div>
   </section>
 
+  <div class="pickbar" id="pickBar" hidden>
+    <span class="dot" aria-hidden="true"></span>
+    <p id="pickTxt"></p>
+    <button type="button" class="btn ghost small" id="pickClear">برداشتن انتخاب</button>
+  </div>
+
   <div class="controls" id="controls">
     <div class="seg" id="bgSeg" role="group" aria-label="پس‌زمینهٔ پیش‌نمایش">
-      <button type="button" data-bg="dark" aria-pressed="true">پس‌زمینهٔ تیره</button>
-      <button type="button" data-bg="light" aria-pressed="false">پس‌زمینهٔ روشن</button>
+      <button type="button" data-bg="light" aria-pressed="true">پس‌زمینهٔ روشن</button>
+      <button type="button" data-bg="dark" aria-pressed="false">پس‌زمینهٔ تیره</button>
     </div>
     <div class="seg" id="filterSeg" role="group" aria-label="فیلتر گالری">
       <button type="button" data-filter="all" aria-pressed="true">همهٔ طرح‌ها</button>
       <button type="button" data-filter="fav" aria-pressed="false">علاقه‌مندی‌ها <b id="favCount">۰</b></button>
     </div>
     <button type="button" class="btn ghost" id="motionBtn" aria-pressed="true">حرکت: روشن</button>
+    <button type="button" class="btn ghost" id="monoBtn" aria-pressed="false">تک‌رنگ</button>
     <div class="grow"></div>
     <button type="button" class="btn" id="compareBtn" disabled>مقایسه <b id="cmpCount">۰</b></button>
   </div>
@@ -59,8 +63,16 @@
     <div class="scale-row" id="scaleRow"></div>
   </section>
 
+  <section class="specimen" id="specimen">
+    <div class="sec-head">
+      <h2>لایه‌نوشتاری برند</h2>
+      <p>واژه‌نشان، «درس» و همهٔ ساختارهای نشان در یک صفحه. این بخش برای سنجش نسبت‌ها، فاصله‌ها و خوانایی فارسی است — همان چیزی که هویت را بدون حرکت و بدون گرادیان هم نگه می‌دارد.</p>
+    </div>
+    <div class="spec-grid" id="specimenRow"></div>
+  </section>
+
   <footer class="foot">
-    <p>این گالری فقط برای بررسی کانسپت‌هاست؛ هیچ‌کدام از طرح‌ها به‌عنوان هویت یا لودینگ نهایی انتخاب و نهایی نشده است.</p>
+    <p>این گالری فقط برای بررسی کانسپت‌هاست؛ هیچ‌کدام از طرح‌ها به‌عنوان هویت یا لودینگ نهایی انتخاب و فعال نشده است.</p>
   </footer>
 </div>
 
@@ -102,7 +114,14 @@
         <button type="button" class="iconbtn" id="mNext" title="طرح بعدی">‹</button>
       </div>
     </div>
-    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-body">
+      <p class="modal-desc" id="mDesc"></p>
+      <ul class="tags" id="mTags"></ul>
+    </div>
+    <div class="modal-pick">
+      <button type="button" class="btn" id="mPick" aria-pressed="false">انتخاب این طرح</button>
+      <span>انتخاب فقط ثبت می‌شود؛ هیچ لودینگی در اپ فعال نمی‌شود.</span>
+    </div>
   </div>
 </div>
 

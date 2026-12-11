@@ -1,11 +1,14 @@
 import { CONCEPTS } from './concepts/index.js';
-import { explodeWord, stripSMIL, staticLockup } from './core.js';
+import { stripSMIL } from './core.js';
+import { splitPersian } from './type.js';
+import { staticLockup } from './brand.js';
+import { renderSpecimen } from './specimen.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
 
-const LS = 'xdars.motion.v1';
+const LS = 'xdars.motion.v2';
 const prefersRM = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function read(key, fallback) {
@@ -21,13 +24,15 @@ function write(key, value) {
 }
 
 const state = {
-  bg: read('bg', 'dark'),
+  bg: read('bg', 'light'),
   filter: 'all',
   motion: read('motion', !prefersRM.matches),
+  mono: read('mono', false),
   fav: new Set(read('fav', [])),
   compare: [],
   active: 0,
   mSize: 'l',
+  pick: read('pick', null),
 };
 
 const isRM = () => !state.motion;
@@ -47,7 +52,7 @@ function mountInto(el, concept, mode = 'lockup', size = 'm') {
   const svg = el.querySelector('svg');
   if (svg) {
     if (isRM()) stripSMIL(svg);
-    else if (concept.explode) explodeWord(svg);
+    else splitPersian(svg);
   }
   return el;
 }
@@ -65,7 +70,7 @@ const io = 'IntersectionObserver' in window
           if (svg && svg.pauseAnimations) svg.pauseAnimations();
         }
       });
-    }, { rootMargin: '140px' })
+    }, { rootMargin: '160px' })
   : null;
 
 const observe = (el) => io && io.observe(el);
@@ -74,13 +79,15 @@ const observe = (el) => io && io.observe(el);
 function card(c, i) {
   const isFav = state.fav.has(c.id);
   const isCmp = state.compare.includes(c.id);
+  const isPick = state.pick === c.id;
   const el = document.createElement('article');
-  el.className = 'card' + (isFav ? ' is-fav' : '') + (isCmp ? ' is-cmp' : '');
+  el.className = 'card' + (isFav ? ' is-fav' : '') + (isCmp ? ' is-cmp' : '') + (isPick ? ' is-pick' : '');
   el.dataset.id = c.id;
   el.innerHTML = `
     <div class="card-top">
       <span class="num">${c.n}</span>
       <div class="ttl"><h3>${c.name}</h3><span class="en">${c.en}</span></div>
+      ${isPick ? '<span class="picktag">انتخابی</span>' : ''}
       <div class="grow"></div>
       <button type="button" class="iconbtn fav${isFav ? ' on' : ''}" data-act="fav"
         aria-pressed="${isFav}" title="علاقه‌مندی" aria-label="افزودن ${c.name} به علاقه‌مندی‌ها">★</button>
@@ -89,7 +96,10 @@ function card(c, i) {
     </div>
     <div class="stage card-stage size-m" data-stage></div>
     <div class="card-foot">
-      <p>${c.desc}</p>
+      <div class="foot-txt">
+        <p>${c.desc}</p>
+        <ul class="tags">${(c.tags || []).map((t) => `<li>${t}</li>`).join('')}</ul>
+      </div>
       <button type="button" class="btn ghost small" data-act="open">نمایش بزرگ</button>
     </div>`;
 
@@ -109,7 +119,6 @@ function renderGrid() {
     if (state.filter === 'fav' && !state.fav.has(c.id)) return;
     const el = card(c, i);
     grid.appendChild(el);
-    // mount only once the card is in the document, so glyph metrics can be measured
     const stage = el.querySelector('[data-stage]');
     mountInto(stage, c, 'lockup', 'm');
     observe(stage);
@@ -192,6 +201,34 @@ function openCompare() {
   document.body.classList.add('locked');
 }
 
+/* ---------------- selection ---------------- */
+function pick(id) {
+  state.pick = state.pick === id ? null : id;
+  write('pick', state.pick);
+  renderPickBar();
+  renderGrid();
+  if (!$('#modal').hidden) syncPickButton();
+  toast(state.pick ? 'طرح انتخابی ذخیره شد؛ هیچ لودینگی فعال نشد' : 'انتخاب برداشته شد');
+}
+
+function renderPickBar() {
+  const bar = $('#pickBar');
+  const c = state.pick ? byId(state.pick) : null;
+  bar.hidden = !c;
+  if (c) {
+    $('#pickTxt').innerHTML = `طرح انتخابی: <b>${c.n} · ${c.name}</b> — این انتخاب فقط ثبت می‌شود و تا زمان تصمیم نهایی هیچ کانسپتی در اپ فعال نمی‌شود.`;
+  }
+}
+
+function syncPickButton() {
+  const c = CONCEPTS[state.active];
+  const on = state.pick === c.id;
+  const b = $('#mPick');
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on);
+  b.textContent = on ? 'طرح انتخابی ✓' : 'انتخاب این طرح';
+}
+
 /* ---------------- modal ---------------- */
 function openModal(i) {
   state.active = i;
@@ -200,8 +237,10 @@ function openModal(i) {
   $('#mName').textContent = c.name;
   $('#mEn').textContent = c.en;
   $('#mDesc').textContent = c.desc;
+  $('#mTags').innerHTML = (c.tags || []).map((t) => `<li>${t}</li>`).join('');
   $('#mFav').classList.toggle('on', state.fav.has(c.id));
   $('#mFav').setAttribute('aria-pressed', state.fav.has(c.id));
+  syncPickButton();
   $('#modal').hidden = false;
   document.body.classList.add('locked');
   renderModalStage();
@@ -271,6 +310,15 @@ function setFilter(f) {
   renderGrid();
 }
 
+function setMono(on) {
+  state.mono = on;
+  write('mono', on);
+  document.body.classList.toggle('mono', on);
+  const b = $('#monoBtn');
+  b.setAttribute('aria-pressed', on);
+  b.textContent = on ? 'تک‌رنگ: روشن' : 'تک‌رنگ';
+}
+
 function setMotion(on) {
   state.motion = on;
   write('motion', on);
@@ -309,6 +357,7 @@ function wire() {
     if (b) setFilter(b.dataset.filter);
   });
   $('#motionBtn').addEventListener('click', () => setMotion(!state.motion));
+  $('#monoBtn').addEventListener('click', () => setMono(!state.mono));
 
   $('#compareBtn').addEventListener('click', openCompare);
   $('#cmpOpen').addEventListener('click', openCompare);
@@ -337,6 +386,14 @@ function wire() {
     } catch (e) { /* fullscreen unavailable */ }
   });
   $('#mFav').addEventListener('click', () => toggleFav(CONCEPTS[state.active].id));
+  $('#mPick').addEventListener('click', () => pick(CONCEPTS[state.active].id));
+  $('#pickClear').addEventListener('click', () => {
+    state.pick = null;
+    write('pick', null);
+    renderPickBar();
+    renderGrid();
+    if (!$('#modal').hidden) syncPickButton();
+  });
   $('#mPrev').addEventListener('click', () => step(-1));
   $('#mNext').addEventListener('click', () => step(1));
 
@@ -359,6 +416,8 @@ function wire() {
 async function boot() {
   try {
     await Promise.all([
+      document.fonts.load('800 40px Estedad'),
+      document.fonts.load('900 40px Estedad'),
       document.fonts.load('800 112px Vazirmatn'),
       document.fonts.load('400 14px Vazirmatn'),
     ]);
@@ -370,9 +429,12 @@ async function boot() {
   $('#rmChip').hidden = state.motion;
 
   wire();
+  renderSpecimen();
   setBg(state.bg);
+  setMono(state.mono);
   updateCounts();
   renderCompareBar();
+  renderPickBar();
   setMotion(state.motion);
 }
 
