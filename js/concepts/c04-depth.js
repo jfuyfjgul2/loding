@@ -17,13 +17,13 @@ export default {
         ${layers}
         <div class="sl face"><i></i><i></i></div>
       </div>
-      ${mode === 'mark' ? '' : '<div class="w3">درس</div>'}
+      ${mode === 'mark' ? '' : '<div class="w3">Xdars</div>'}
     </div>`;
 
     const css = `
       & .d3{
         width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-        gap:calc(26 * var(--u));perspective:calc(1100 * var(--u));
+        gap:calc(16 * var(--u));perspective:calc(1100 * var(--u));
       }
       & .x3{
         position:relative;width:calc(200 * var(--u));height:calc(200 * var(--u));
@@ -42,13 +42,17 @@ export default {
       }
       & .sl i:last-child{transform:rotate(-45deg)}
       & .sl:not(.face) i{filter:brightness(.62) saturate(1.1)}
+      & .sl i::before{
+        content:"";position:absolute;inset:0;border-radius:inherit;
+        background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.06) 38%,rgba(255,255,255,0) 62%);
+      }
       & .face{z-index:3}
       & .face i{
         background:linear-gradient(118deg,#8B5CF6,#B975F9 38%,#F472B6);
         box-shadow:0 0 calc(26 * var(--u)) rgba(168,85,247,.55),inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(255,255,255,.55);
       }
       & .w3{
-        font-size:calc(96 * var(--u));font-weight:800;line-height:1;flex:none;
+        font-size:calc(54 * var(--u));font-weight:800;line-height:1;flex:none;letter-spacing:calc(1.6 * var(--u));
         background:linear-gradient(135deg,#A78BFA,#EC4899);
         -webkit-background-clip:text;background-clip:text;color:transparent;
         animation:${uid}-par 11s cubic-bezier(.45,0,.55,1) infinite;

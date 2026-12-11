@@ -6,7 +6,7 @@ export default {
   name: 'آغاز',
   en: 'Genesis',
   explode: false,
-  desc: 'حرف X از دو جهت با کشیده‌شدن نور شکل می‌گیرد؛ همان لحظه که دو خط به هم می‌رسند، واژهٔ «درس» از دل نور آشکار می‌شود.',
+  desc: 'حرف X از دو جهت با کشیده‌شدن نور شکل می‌گیرد؛ همان لحظه که دو خط به هم می‌رسند، واژهٔ «Xdars» از دل نور آشکار می‌شود.',
   build(uid, mode) {
     const clip = mode === 'mark' ? '' :
       `<defs><clipPath id="${uid}-clip"><rect class="wipe" x="170" y="34" width="238" height="136"/></clipPath></defs>`;

@@ -21,16 +21,16 @@ export default {
         <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <mask id="${uid}-xmask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="200">
-        <g>${bars(uid, { stroke: '#FFFFFF' })}</g>
+        <g>${bars(uid, { stroke: '#FFFFFF', gloss: false })}</g>
       </mask>
     </defs>`;
 
     const mark = `
       <circle class="halo" cx="100" cy="100" r="94" fill="url(#${uid}-halo)"/>
-      <g class="shadow" filter="url(#${uid}-blur)" opacity=".55">${bars(uid, { stroke: '#7C3AED', width: 30 })}</g>
+      <g class="shadow" filter="url(#${uid}-blur)" opacity=".55">${bars(uid, { stroke: '#7C3AED', width: 30, gloss: false })}</g>
       <g class="glass">
-        <g class="rim">${bars(uid, { stroke: '#FFFFFF', width: 30, extra: 'opacity=".55"' })}</g>
-        <g class="fill">${bars(uid, { stroke: `url(#${uid}-glass)`, width: 26 })}</g>
+        <g class="rim">${bars(uid, { stroke: '#FFFFFF', width: 30, gloss: false, extra: 'opacity=".55"' })}</g>
+        <g class="fill">${bars(uid, { stroke: `url(#${uid}-glass)`, width: 26, gloss: false })}</g>
       </g>
       <g mask="url(#${uid}-xmask)">
         <rect class="sweep" x="-140" y="-40" width="86" height="280" fill="url(#${uid}-sheen)" opacity=".9"/>

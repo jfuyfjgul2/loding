@@ -1,5 +1,7 @@
 /* Shared geometry + SVG helpers for every Xdars motion concept.
-   The mark is authored in a 200×200 box; the word sits at x≈190…400. */
+   The mark is authored in a 200×200 box; the wordmark sits at x≈208…392.
+   Visual language follows the Xdars logo: two glossy 3D ribbons crossing,
+   violet → magenta → pink, with a light-catching top edge and a cast shadow. */
 
 export const BARS = [
   { x1: 34, y1: 34, x2: 166, y2: 166 },
@@ -9,25 +11,39 @@ export const BARS = [
 export const BAR_W = 27;
 export const BAR_LEN = 186.68;
 
+/** The wordmark. Latin, tracked wide, exactly like the logo lockup. */
+export const WORD = 'Xdars';
+
 /** Replace the scope token `&` with the instance class so each mount is isolated. */
 export const scoped = (uid, css) => css.replace(/&/g, '.' + uid);
 
 export function defs(uid) {
   return `<defs>
     <linearGradient id="${uid}-g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7C3AED"/>
-      <stop offset=".45" stop-color="#A855F7"/>
-      <stop offset="1" stop-color="#EC4899"/>
+      <stop offset="0" stop-color="#6D28D9"/>
+      <stop offset=".34" stop-color="#9333EA"/>
+      <stop offset=".62" stop-color="#C026D3"/>
+      <stop offset="1" stop-color="#F472B6"/>
     </linearGradient>
     <linearGradient id="${uid}-g2" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EC4899"/>
-      <stop offset=".55" stop-color="#A855F7"/>
-      <stop offset="1" stop-color="#7C3AED"/>
+      <stop offset="0" stop-color="#F472B6"/>
+      <stop offset=".38" stop-color="#C026D3"/>
+      <stop offset=".68" stop-color="#9333EA"/>
+      <stop offset="1" stop-color="#5B21B6"/>
     </linearGradient>
-    <linearGradient id="${uid}-gu" gradientUnits="userSpaceOnUse" x1="26" y1="26" x2="174" y2="174">
+    <linearGradient id="${uid}-gu" gradientUnits="userSpaceOnUse" x1="28" y1="22" x2="174" y2="180">
       <stop offset="0" stop-color="#7C3AED"/>
-      <stop offset=".45" stop-color="#A855F7"/>
-      <stop offset="1" stop-color="#EC4899"/>
+      <stop offset=".3" stop-color="#A855F7"/>
+      <stop offset=".58" stop-color="#D946EF"/>
+      <stop offset=".82" stop-color="#EC4899"/>
+      <stop offset="1" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="${uid}-gu2" gradientUnits="userSpaceOnUse" x1="172" y1="22" x2="26" y2="180">
+      <stop offset="0" stop-color="#F472B6"/>
+      <stop offset=".26" stop-color="#E0399B"/>
+      <stop offset=".56" stop-color="#C026D3"/>
+      <stop offset=".82" stop-color="#9333EA"/>
+      <stop offset="1" stop-color="#6D28D9"/>
     </linearGradient>
     <linearGradient id="${uid}-gsoft" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
@@ -35,9 +51,14 @@ export function defs(uid) {
       <stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="${uid}-halo">
-      <stop offset="0" stop-color="#A855F7" stop-opacity=".5"/>
-      <stop offset=".5" stop-color="#7C3AED" stop-opacity=".16"/>
+      <stop offset="0" stop-color="#C084FC" stop-opacity=".5"/>
+      <stop offset=".48" stop-color="#7C3AED" stop-opacity=".17"/>
       <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="${uid}-spark">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#F0ABFC"/>
+      <stop offset="1" stop-color="#C026D3"/>
     </radialGradient>
     <filter id="${uid}-blur" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="7"/>
@@ -48,18 +69,36 @@ export function defs(uid) {
   </defs>`;
 }
 
-export function bars(uid, { cls = 'bar', width = BAR_W, stroke = null, extra = '' } = {}) {
-  const s = stroke || `url(#${uid}-g)`;
-  return BARS.map(
-    (b, i) =>
-      `<line class="${cls} b${i + 1}" x1="${b.x1}" y1="${b.y1}" x2="${b.x2}" y2="${b.y2}" ` +
-      `stroke="${s}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`
-  ).join('');
+/* ---------- the X mark ----------
+   Each arm is built from four stacked strokes so it reads as a real ribbon:
+   a cast shadow underneath, the gradient body, a soft gloss band and a thin
+   specular line along the lit top edge. Every layer carries the `.bar b{n}`
+   classes, so all of a concept's stroke animations move them in lockstep. */
+
+export function bars(uid, { cls = 'bar', width = BAR_W, stroke = null, extra = '', gloss = true } = {}) {
+  const arm = (b, i) => {
+    const n = i + 1;
+    const s = stroke || `url(#${uid}-gu${i ? '2' : ''})`;
+    const main = `<line class="${cls} b${n}" x1="${b.x1}" y1="${b.y1}" x2="${b.x2}" y2="${b.y2}" ` +
+      `stroke="${s}" stroke-width="${width}" stroke-linecap="round" ${extra}/>`;
+    if (!gloss) return main;
+
+    return `<line class="${cls} b${n} cast" x1="${b.x1}" y1="${b.y1 + 8}" x2="${b.x2}" y2="${b.y2 + 8}" ` +
+        `style="stroke:var(--xd-cast,#190A2C)" stroke-width="${(width * 1.02).toFixed(1)}" stroke-linecap="round"/>` +
+      main +
+      `<line class="${cls} b${n} gloss" x1="${b.x1}" y1="${b.y1 - 6}" x2="${b.x2}" y2="${b.y2 - 6}" ` +
+        `style="stroke:var(--xd-gloss,rgba(255,255,255,.42))" stroke-width="${(width * 0.34).toFixed(1)}" stroke-linecap="round"/>` +
+      `<line class="${cls} b${n} spec" x1="${b.x1 + 5}" y1="${b.y1 - 8.5}" x2="${b.x2 - 5}" y2="${b.y2 - 8.5}" ` +
+        `stroke="#FFFFFF" stroke-width="${(width * 0.11).toFixed(1)}" stroke-linecap="round" opacity=".85"/>`;
+  };
+
+  return BARS.map(arm).join('');
 }
 
-export function word(uid, { size = 98, x = 288, y = 113, cls = '', fill = null, weight = 800 } = {}) {
+export function word(uid, { size = 58, x = 300, y = 118, cls = '', fill = null, weight = 800, track = 184 } = {}) {
   return `<text class="w-word ${cls}" x="${x}" y="${y}" text-anchor="middle" font-size="${size}" ` +
-    `font-weight="${weight}" fill="${fill || `url(#${uid}-g)`}">درس</text>`;
+    `font-weight="${weight}" fill="${fill || `url(#${uid}-g)`}" ` +
+    `textLength="${track}" lengthAdjust="spacing">${WORD}</text>`;
 }
 
 /** Wrap mark + word into one SVG stage. `mode: 'mark'` drops the word and crops to the mark. */
@@ -138,8 +177,8 @@ export function wavePoints(n, phase, yBase, amp, x0 = 4, x1 = 196) {
 
 /* ---------- runtime helpers ---------- */
 
-/** Split the Persian word into per-glyph <text> nodes so each letter can animate on its own.
-    «درس» = د | ر | س — none of them join forward, so splitting keeps the exact letterforms. */
+/** Split the wordmark into per-glyph <text> nodes so each letter can animate on its own.
+    Positions are measured, so the exact letterforms and the wide tracking survive. */
 export function explodeWord(svg) {
   svg.querySelectorAll('text.w-word').forEach((t) => {
     try {
@@ -178,12 +217,15 @@ export function stripSMIL(svg) {
   svg.querySelectorAll('animate, animateTransform, animateMotion').forEach((n) => n.remove());
 }
 
+/** The static brand lockup used in the header — same mark, plus the logo's sparkle. */
 export function staticLockup() {
   const uid = 'brand';
   return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     ${defs(uid)}
-    <circle cx="100" cy="100" r="92" fill="url(#${uid}-halo)" opacity=".55"/>
+    <circle cx="100" cy="100" r="94" fill="url(#${uid}-halo)" opacity=".6"/>
     ${bars(uid)}
+    <path d="M170 18C171.4 28.6 175.4 32.6 186 34 175.4 35.4 171.4 39.4 170 50 168.6 39.4 164.6 35.4 154 34 164.6 32.6 168.6 28.6 170 18Z"
+      fill="url(#${uid}-spark)"/>
     ${word(uid)}
   </svg>`;
 }

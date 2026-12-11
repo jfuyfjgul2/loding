@@ -6,7 +6,7 @@ export default {
   name: 'دگردیسی حروف',
   en: 'Letterform',
   explode: false,
-  desc: 'واژهٔ «درس» اول می‌آید؛ بعد کشیده می‌شود، از مرکز بیرون می‌خزد و همان حرکت، دو خط X را از دل حروف بیرون می‌کشد. حرف و نماد یکی می‌شوند.',
+  desc: 'واژهٔ «Xdars» اول می‌آید؛ بعد کشیده می‌شود، از مرکز بیرون می‌خزد و همان حرکت، دو خط X را از دل حروف بیرون می‌کشد. حرف و نماد یکی می‌شوند.',
   build(uid, mode) {
     const mark = `
       <circle class="halo" cx="100" cy="100" r="92" fill="url(#${uid}-halo)"/>
@@ -18,7 +18,7 @@ export default {
       & .bar{stroke-dasharray:187;animation:${uid}-d1 7.2s cubic-bezier(.7,0,.25,1) infinite}
       & .b2{animation-name:${uid}-d2}
       & .wgrp{
-        transform-box:view-box;transform-origin:288px 113px;
+        transform-box:view-box;transform-origin:300px 118px;
         animation:${uid}-w 7.2s cubic-bezier(.55,0,.2,1) infinite;
       }
       & .halo{opacity:0;transform-box:view-box;transform-origin:100px 100px;animation:${uid}-halo 7.2s ease-out infinite}
@@ -26,9 +26,9 @@ export default {
       .rm & .wgrp{transform:none}
 
       @keyframes ${uid}-w{
-        0%{transform:translate(-188px,-13px) scale(1.58);opacity:0}
+        0%{transform:translate(-200px,-18px) scale(.8);opacity:0}
         9%{opacity:1}
-        26%{transform:translate(-188px,-13px) scale(1.58);opacity:1}
+        26%{transform:translate(-200px,-18px) scale(.8);opacity:1}
         56%{transform:translate(0,0) scale(1);opacity:1}
         88%{opacity:1;transform:none}
         97%,100%{opacity:0}

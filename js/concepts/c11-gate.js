@@ -6,12 +6,20 @@ export default {
   name: 'دروازه',
   en: 'Gate',
   explode: false,
-  desc: 'X مثل یک دروازهٔ نوری از هم باز می‌شود؛ از دل شکاف، «درس» کوچک بیرون می‌آید، رشد می‌کند و جای می‌گیرد، بعد دروازه آرام بسته می‌شود.',
+  desc: 'X مثل یک دروازهٔ نوری از هم باز می‌شود؛ از دل شکاف، «Xdars» کوچک بیرون می‌آید، رشد می‌کند و جای می‌گیرد، بعد دروازه آرام بسته می‌شود.',
   build(uid, mode) {
     const halves = BARS.map(
       (b, i) =>
-        `<g class="half h${i + 1}"><line x1="${b.x1}" y1="${b.y1}" x2="${b.x2}" y2="${b.y2}"
-          stroke="url(#${uid}-g)" stroke-width="27" stroke-linecap="round"/></g>`
+        `<g class="half h${i + 1}">
+          <line x1="${b.x1}" y1="${b.y1 + 8}" x2="${b.x2}" y2="${b.y2 + 8}"
+            style="stroke:var(--xd-cast,#190A2C)" stroke-width="27" stroke-linecap="round"/>
+          <line x1="${b.x1}" y1="${b.y1}" x2="${b.x2}" y2="${b.y2}"
+            stroke="url(#${uid}-gu${i ? '2' : ''})" stroke-width="27" stroke-linecap="round"/>
+          <line x1="${b.x1}" y1="${b.y1 - 6}" x2="${b.x2}" y2="${b.y2 - 6}"
+            style="stroke:var(--xd-gloss,rgba(255,255,255,.42))" stroke-width="9" stroke-linecap="round"/>
+          <line x1="${b.x1 + 5}" y1="${b.y1 - 8.5}" x2="${b.x2 - 5}" y2="${b.y2 - 8.5}"
+            stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+        </g>`
     ).join('');
 
     const mark = `
@@ -26,7 +34,7 @@ export default {
       & .h2{animation:${uid}-open2 7.2s cubic-bezier(.55,0,.25,1) infinite}
       & .seam{stroke:url(#${uid}-g);stroke-width:2;opacity:0;animation:${uid}-seam 7.2s ease-out infinite}
       & .halo{opacity:0;transform-box:view-box;transform-origin:100px 100px;animation:${uid}-halo 7.2s ease-out infinite}
-      & .wmove{transform-box:view-box;transform-origin:288px 113px;animation:${uid}-w 7.2s cubic-bezier(.3,1.06,.4,1) infinite}
+      & .wmove{transform-box:view-box;transform-origin:300px 118px;animation:${uid}-w 7.2s cubic-bezier(.3,1.06,.4,1) infinite}
       & .scene{transform-box:view-box;transform-origin:50% 50%;animation:${uid}-cyc 7.2s linear infinite}
       .rm & .wmove{transform:none}
 
@@ -52,7 +60,7 @@ export default {
         94%,100%{opacity:0}
       }
       @keyframes ${uid}-w{
-        0%,16%{opacity:0;transform:translate(-188px,-13px) scale(.22);filter:blur(7px)}
+        0%,16%{opacity:0;transform:translate(-200px,-18px) scale(.22);filter:blur(7px)}
         30%{opacity:1}
         58%{transform:translate(0,0) scale(1);filter:blur(0);opacity:1}
         86%{opacity:1;transform:none}

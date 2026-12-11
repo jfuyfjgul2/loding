@@ -6,7 +6,7 @@ export default {
   name: 'سیگنال',
   en: 'Signal',
   explode: true,
-  desc: 'یک راه‌اندازی تکنولوژیک: شبکه بالا می‌آید، خط اسکن عبور می‌کند، دو خط X با گلیچ روشن می‌شوند و «درس» حرف‌به‌حرف تایپ می‌شود.',
+  desc: 'یک راه‌اندازی تکنولوژیک: شبکه بالا می‌آید، خط اسکن عبور می‌کند، دو خط X با گلیچ روشن می‌شوند و «Xdars» حرف‌به‌حرف تایپ می‌شود.',
   build(uid, mode) {
     const extraDefs = `<defs>
       <pattern id="${uid}-grid" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -36,8 +36,8 @@ export default {
       <rect class="scan" x="6" y="6" width="388" height="2" fill="url(#${uid}-scan)"/>`;
 
     const ghosts = `
-      <g class="ghost cy">${bars(uid, { stroke: `url(#${uid}-glow)`, width: 28 })}</g>
-      <g class="ghost pk">${bars(uid, { stroke: `url(#${uid}-glow2)`, width: 28 })}</g>`;
+      <g class="ghost cy">${bars(uid, { stroke: `url(#${uid}-glow)`, width: 28, gloss: false })}</g>
+      <g class="ghost pk">${bars(uid, { stroke: `url(#${uid}-glow2)`, width: 28, gloss: false })}</g>`;
 
     const mark = `
       ${frame}
